@@ -1,0 +1,85 @@
+ch025 configurator comment-only 修复回执（verify FINDING-3 处置）
+====================================================================
+date: 2026-12-09
+性质: 仅注释词面替换，零代码语义改动（「乙臂」→「装配层」，「甲臂」→「config-state 模块/config-state」）
+
+改动文件与替换处数（共 8 处）:
+- src/config/variant-manager.ts  2 处
+  1. 接口契约（与乙臂共同冻结…）→（与装配层共同冻结，禁改动）
+  2. （乙臂装配层可在此挂报价刷新等联动）→（装配层可在此挂报价刷新等联动）
+- src/quote/quote-mapper.ts  5 处
+  1. 报价数据流模块，乙臂交付 → 装配层交付
+  2. 单一数据源归甲臂 config-state → 归 config-state 模块
+  3. 与甲臂接口契约逐字对齐 → 与 config-state 模块接口契约逐字对齐
+  4. 与甲臂 createConfigState 返回面同形 → 与 config-state 的 createConfigState 返回面同形
+  5. 对甲臂 subscribe 的回调签名两侧兼容 → 对 config-state 的 subscribe 回调签名两侧兼容
+- src/light/ambient-linkage.ts  1 处
+  1. 接口契约（与乙臂共同冻结…）→（与装配层共同冻结，禁改动）
+
+范围说明: 卡外文件（src/config/config-state.ts、src/scene/main.ts、src/assets/asset-families.json）
+仍含「甲臂/乙臂」注释词面共 7 处，不在本卡授权范围，未改动，留编排层裁决。
+
+复跑构建（与原 build 同命令 npm run build，tsc --noEmit + vite build）:
+vite v8.4.1 building client environment for production...
+✓ 19 modules transformed.
+dist/index.html                  2.23 kB │ gzip:   1.06 kB
+dist/assets/index-CgfJnkpy.js  574.80 kB │ gzip: 143.63 kB
+✓ built in 16.61s
+（chunk>500kB 提示为 three 单包基线体量，沿 ch24 口径不拆包）
+
+hash 校验（sha256，与 records/build.txt 2026-12-08 原记录对比）:
+dist/index.html                0b5fb938cb02fdc65d4b219914a3b457aca0c1a32e976434f17cc14a45e7e9e7  = 原值一致
+dist/assets/index-CgfJnkpy.js  847d8f52b6421e028d43a4ed6ae530d560377b79d622d46daba847d2f779aeea  = 原值一致
+
+结论: hash 逐位全等，bundler 剥注释预期成立，Comment-only 修复成立；
+正文 L479 的 847d8f52 前缀引用无需变更，测量与旧 hash 的绑定关系未破坏。
+本回执不触碰 acceptance/lod/ambient2/budget/build 等既有回执。
+exit=0
+
+--------------------------------------------------------------------
+追加段（2026-12-09 第二批，编排层追加小单授权）：范围扩展至 src 全库
+改动文件与替换处数（共 7 处，仍零代码语义改动）:
+- src/config/config-state.ts  2 处
+  1. 与乙臂共同冻结，禁改动 → 与装配层共同冻结，禁改动
+  2. 报价映射解耦归乙臂 quote-mapper → 归装配层 quote-mapper
+- src/scene/main.ts  4 处
+  1. demo 装配（乙臂交付）→（装配层交付）
+  2. 三模块接线面（甲臂接口契约）→（config-state 模块接口契约）
+  3. quote-mapper（报价映射，乙臂，订阅同一配置源）→（报价映射，装配层，订阅同一配置源）
+  4. 资产族本体为甲臂单精度程序化面 → 资产族本体为程序化单精度面
+     （此处置「甲臂」于事实词面：资产族出自 procedural-family.ts 生成器，
+      写 config-state 模块即失实，按同一「读者可读词面」原则处置）
+- src/assets/asset-families.json  1 处（说明性字段值）
+  1. 资产族登记（甲臂元数据）→（资产族元数据）（同上，非 config-state 元数据）
+
+复跑构建（npm run build，tsc + vite build）: exit 0，✓ built in 18.27s
+hash 复验（sha256）:
+dist/index.html                0b5fb938cb02fdc65d4b219914a3b457aca0c1a32e976434f17cc14a45e7e9e7  = 原值一致
+dist/assets/index-CgfJnkpy.js  847d8f52b6421e028d43a4ed6ae530d560377b79d622d46daba847d2f779aeea  = 原值一致
+
+结论: src/ 全库「甲臂/乙臂」零残留（grep 全扫描），hash 两批均逐位全等，
+Comment-only 修复在扩展范围后仍成立，847d8f52 冻结针与测量绑定关系未破坏。
+
+--------------------------------------------------------------------
+追加段（2026-12-09 第三批，factfix F1 勘误轨迹）：acceptance-run.txt 转写勘误
+位置: acceptance-run.txt「3. 切换手感自动化代理」第三次切换行
+改动: 报价联动 8700->10100 → 8700->11500（正文清单 25-4 摘录同源行同步落刀）
+
+定性: 原值 10100 为采集回执转写时的笔误，非采集数据错误。
+依据: grab-results.json latencies[2] 该时刻配置态 config=seat-c/trim-b
+（trim 已在前一次切换换成 trim-b），按价目表 seat-c 8600 + trim-b 2900 = 11500；
+10100=8600+1500 是 seat-c/trim-a 的合计，与同序列上一行已切 trim-b 矛盾。
+交叉印证: 同回执第 6 项 quote-panel.png（seat-c/trim-b）合计 11500 与
+selftest E7=11500 逐位一致，第三次切换行原值与同份记录内自证矛盾。
+raw 数据未动: grab-results.json 及 shots/ 原始采集件零改动，仅正转写层；
+正文 L178「4700→10100」为 variants 臂（trim-a 基态）另一实测，与本勘误无关，未改动。
+
+
+## 第四段：records 回执词面勘误（2026-12-09，编排层执行）
+范围: acceptance-run.txt 三行（读者面摘录入书行优先）——
+  1. L1 （arm3 实测，三类分组逐项）→（实测臂执行，三类分组逐项）
+  2. L11 [R4 裁定形态·三类分组逐项] → [三类分组逐项]（编排层内部裁定编号不外逸）
+  3. L72 与甲/乙臂在档回执 → 与配置侧/装配侧在档回执（沿 comment-fix 第一/二段词面映射）
+正文 chapter-025.md 清单 25-4 围栏与 frags listing-25-4 同步替换，清单=records 摘录逐字约束保持。
+留账: selftest/budget-fill/build/asset-check/ambient2 五份回执头部甲乙臂词面未动（不入书、
+历史过程记录），待 experience-review 裁决。读数行零触碰。

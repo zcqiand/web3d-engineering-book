@@ -1,0 +1,45 @@
+{
+  "tool": "asset-check",
+  "purpose": "质检红线核验（面数/命名/贴图尺寸/材质完整性）",
+  "thresholds": {
+    "triangles_warn": 30000,
+    "triangles_block": 50000,
+    "texture_side_block": 2048
+  },
+  "files": [
+    {
+      "file": "web3d-engineering-book/lab/ch16/ai-refinery/assets/refined/robot-tier-a-refined.glb",
+      "verdict": "PASS",
+      "verdict_label": "合格（零阻断零警告）",
+      "items": [
+        {
+          "item": "面数",
+          "verdict": "PASS",
+          "detail": "三角面数实测 20492（警告线 30000，阻断线 50000）"
+        },
+        {
+          "item": "命名",
+          "verdict": "PASS",
+          "detail": "文件名与节点/网格/材质共 4 个名称均符合小写连字符风格"
+        },
+        {
+          "item": "贴图尺寸",
+          "verdict": "PASS",
+          "detail": "robot-tier-a-normal 1024×1024"
+        },
+        {
+          "item": "材质完整性",
+          "verdict": "PASS",
+          "detail": "1 个网格图元全部挂接有效材质且基础色通道有值"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "pass": 1,
+    "warn": 0,
+    "fail": 0,
+    "exit_code": 0
+  }
+}

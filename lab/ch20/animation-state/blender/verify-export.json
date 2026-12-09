@@ -1,0 +1,49 @@
+{
+  "file": "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch20\\animation-state\\assets\\robot-tier-a-animated.glb",
+  "sha256_prefix16": "bcd139cc7506daa8",
+  "bytes": 3594484,
+  "animations": [
+    {
+      "name": "idle",
+      "channels": 102,
+      "samplers": 102,
+      "duration_s": 3.0,
+      "targets_all_in_skin_joints": true,
+      "distinct_target_nodes": 34
+    },
+    {
+      "name": "walk",
+      "channels": 102,
+      "samplers": 102,
+      "duration_s": 1.2,
+      "targets_all_in_skin_joints": true,
+      "distinct_target_nodes": 34
+    }
+  ],
+  "animation_names": [
+    "idle",
+    "walk"
+  ],
+  "skin_joints": 34,
+  "joint_names_sequential": true,
+  "triangles": 20492,
+  "positions": 54900,
+  "mesh_attributes": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+  ],
+  "upstream_baseline_reference": {
+    "bones": 34,
+    "triangles": 20492,
+    "positions": 54511
+  },
+  "checks": {
+    "two_clips_named_idle_walk": true,
+    "bones_34_no_loss": true,
+    "triangles_20492_no_loss": true,
+    "vertex_note": "54900 vs upstream 54511: difference = exporter UV-seam split duplicates, geometry (triangles) identical"
+  }
+}

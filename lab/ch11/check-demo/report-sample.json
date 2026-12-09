@@ -1,0 +1,99 @@
+{
+  "tool": "asset-check",
+  "purpose": "质检红线核验（面数/命名/贴图尺寸/材质完整性）",
+  "thresholds": {
+    "triangles_warn": 30000,
+    "triangles_block": 50000,
+    "texture_side_block": 2048
+  },
+  "files": [
+    {
+      "file": "web3d-engineering-book/lab/ch11/check-demo/assets/prop-crate-a.glb",
+      "verdict": "PASS",
+      "verdict_label": "合格（零阻断零警告）",
+      "items": [
+        {
+          "item": "面数",
+          "verdict": "PASS",
+          "detail": "三角面数实测 12（警告线 30000，阻断线 50000）"
+        },
+        {
+          "item": "命名",
+          "verdict": "PASS",
+          "detail": "文件名与节点/网格/材质共 4 个名称均符合小写连字符风格"
+        },
+        {
+          "item": "贴图尺寸",
+          "verdict": "PASS",
+          "detail": "crate-texture 1024×1024"
+        },
+        {
+          "item": "材质完整性",
+          "verdict": "PASS",
+          "detail": "1 个网格图元全部挂接有效材质且基础色通道有值"
+        }
+      ]
+    },
+    {
+      "file": "web3d-engineering-book/lab/ch11/check-demo/assets/prop-ruin-c.glb",
+      "verdict": "FAIL",
+      "verdict_label": "阻断级（不可入库）",
+      "items": [
+        {
+          "item": "面数",
+          "verdict": "FAIL",
+          "detail": "三角面数实测 80012，超过阻断线 50000"
+        },
+        {
+          "item": "命名",
+          "verdict": "FAIL",
+          "detail": "5 个名称不合小写连字符风格：节点名「Ruin_Post」、节点名「Ruin_Wall」、网格名「Ruin_Post」、网格名「Ruin_Wall」、材质名「Ruin_Base」"
+        },
+        {
+          "item": "贴图尺寸",
+          "verdict": "FAIL",
+          "detail": "ruin-texture 4096×4096 单边超过上限 2048"
+        },
+        {
+          "item": "材质完整性",
+          "verdict": "FAIL",
+          "detail": "1/2 个网格图元材质完整性不达标：Ruin_Post 第 0 个图元未挂接材质"
+        }
+      ]
+    },
+    {
+      "file": "web3d-engineering-book/lab/ch11/check-demo/assets/prop-statue-b.glb",
+      "verdict": "WARN",
+      "verdict_label": "警告级（可入库须整改）",
+      "items": [
+        {
+          "item": "面数",
+          "verdict": "WARN",
+          "detail": "三角面数实测 34848，落在警告区间（30000，50000]，可入库须整改"
+        },
+        {
+          "item": "命名",
+          "verdict": "PASS",
+          "detail": "文件名与节点/网格/材质共 4 个名称均符合小写连字符风格"
+        },
+        {
+          "item": "贴图尺寸",
+          "verdict": "WARN",
+          "detail": "statue-texture 1536×1536 边长不是 2 的幂"
+        },
+        {
+          "item": "材质完整性",
+          "verdict": "PASS",
+          "detail": "1 个网格图元全部挂接有效材质且基础色通道有值"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "pass": 1,
+    "warn": 1,
+    "fail": 1,
+    "exit_code": 2
+  }
+}

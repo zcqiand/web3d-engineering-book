@@ -1,0 +1,35 @@
+ch026 terrain-sandbox build 回执（tsc + vite，工艺沿 ch25）
+============================================================
+date: 2026-12-09
+命令: npm run build（tsc --noEmit exit 0 + vite build）
+
+> terrain-sandbox@0.1.0 build
+> tsc && vite build
+
+vite v8.4.1 (rolldown) building for production...
+dist/index.html                  1.01 kB │ gzip:   0.62 kB
+dist/assets/index-CkdHmMbN.js   578.13 kB │ gzip: 144.22 kB
+✓ built in 57.18s（复跑 12.79s）
+
+产物 hash（sha256，连续两跑逐位同=构建确定性成立）:
+dist/index.html        9bb2853f9d97ec177728bd815aff8d8bc3ae440fba434f56ba45912bf73d7cf3
+dist/assets/index-CkdHmMbN.js  9ef13345514941e8292b91b62efc8373e51839621385d5f6e92c0dd08221eb3c
+
+—— 乙臂装配接入更新（2026-12-09） ——
+甲臂基线: dist/index.html a7f27a4ad0794cbdbd5d4ddf4d89532cde28b2a690ceda20d4d13ad6284aaa07
+（占位页，无 JS 产物；甲臂五模块字节零触碰，selftest 复跑 32/32 PASS 无回归）
+hash 变更因由: 乙臂新增装配代码——src/path/patrol-path.ts + src/scene/main.ts +
+相机复用件两件（src/scene/camera-rig.ts / controls-setup.ts，逐字节摘录自 lab/ch07/camera-rig，
+仅 import 补 .ts 扩展名，沿 ch25 判例）+ web/index.html 挂载页接线（HUD 三项读数 + 模块脚本标签），
+挂载页自此引用模块脚本，bundle 出现属预期。装配集成断言 8/8 PASS（records/smoke.txt）。
+注: >500 kB chunk 提示为 three 全量包 informational 警告，沿既有章节工程口径，不处理。
+构建产物不入 git（工程 .gitignore 已含 dist/、node_modules/、_work/）。
+exit=0
+
+—— 词面勘误双写（comment-only 修复批 2026-12-09，raw 数据行零触碰，勘误轨迹见 records/comment-fix.txt） ——
+勘误注记: 上文更新段「甲臂/乙臂」词面按全书口径修正为中性表述，原行保留不删。修正版如下
+（hash 与断言计数逐字照抄，数值零改动）:
+地形侧基线: dist/index.html a7f27a4ad0794cbdbd5d4ddf4d89532cde28b2a690ceda20d4d13ad6284aaa07
+（占位页，无 JS 产物；地形/散布五模块字节零触碰，selftest 复跑 32/32 PASS 无回归）
+hash 变更因由: 装配侧新增装配代码——src/path/patrol-path.ts + src/scene/main.ts +
+相机复用件两件 + web/index.html 挂载页接线（细节同上文原行，词面中性化后不再重复全文）。

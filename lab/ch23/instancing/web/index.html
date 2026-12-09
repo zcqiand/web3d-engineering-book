@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>千级物件改造三态自测</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #101623; color: #eee; }
+      #ui { position: fixed; top: 12px; left: 12px; z-index: 10; }
+      #status { font-size: 14px; color: #9cc; }
+      #app { position: fixed; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="ui"><div id="status">加载中……</div></div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

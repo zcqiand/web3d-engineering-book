@@ -1,0 +1,24 @@
+
+> webgpu-dual-web@0.1.0 selftest
+> node src/selftest.ts
+
+PASS  A1 detect success branch  (reason=ok)
+PASS  A2 detect navigator.gpu absent  (reason=gpu-absent)
+PASS  A3 detect requestAdapter null  (reason=adapter-null)
+PASS  A4 detect requestAdapter throws  (reason=adapter-error detail=device refused (mock))
+PASS  B1 select webgpu track on ready  (track=webgpu)
+PASS  B2 select webgl2 track on gpu-absent  (track=webgl2)
+PASS  B3 select webgl2 track on adapter-null  (track=webgl2)
+PASS  B4 select webgl2 track on adapter-error  (track=webgl2)
+PASS  B5 fallback switch auto-downgrades to webgl2  (track=webgl2)
+PASS  B6 downgrade log emitted  (回退开关：WebGPU 不可用（navigator.gpu 不存在），自动降级到 WebGLRenderer 基线轨)
+PASS  B7 ready probe selects webgpu track  (track=webgpu)
+PASS  C1 host API surface untouched  (keys=addMesh,makeStage,sceneName)
+PASS  C2 host behaviour unchanged  (stage=ch22-dual-demo:stage)
+PASS  C3 entry received switch-provided renderer  (entries=1)
+PASS  D1 wgsl module assembles NodeMaterial  (NodeMaterial constructed)
+PASS  D2 wgsl color node attached  (colorNode is the built wgsl node)
+PASS  D3 wgsl source is a fn with f32 signature  (fn + vec4 return)
+----------------------------------------
+TOTAL 17  PASS 17  FAIL 0
+exit=0

@@ -1,0 +1,17 @@
+{
+  "currency": "CNY",
+  "items": {
+    "seat-a": { "label": "舒适织物座椅", "unitPrice": 3200 },
+    "seat-b": { "label": "运动皮革座椅", "unitPrice": 5800 },
+    "seat-c": { "label": "行政按摩座椅", "unitPrice": 8600 },
+    "trim-a": { "label": "标准内饰面板", "unitPrice": 1500 },
+    "trim-b": { "label": "木纹内饰面板", "unitPrice": 2900 }
+  },
+  "ambient": {
+    "label": "氛围灯套件",
+    "basePrice": 800,
+    "perStep": 600,
+    "step": 0.2,
+    "intensityMax": 1.0
+  }
+}

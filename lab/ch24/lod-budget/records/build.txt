@@ -1,0 +1,20 @@
+
+> lod-budget-web@0.1.0 build
+> tsc && vite build
+
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 13 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.81 kB │ gzip:   0.56 kB
+dist/assets/index-DMBoKEMg.js  539.22 kB │ gzip: 134.64 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 38.90s[39m
+exit=0
+demo-scene 胶水修复后复跑（onTierChange 接线修正，四模块本体未动） 2026-12-08

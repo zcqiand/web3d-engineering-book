@@ -1,0 +1,54 @@
+ch025 configurator selftest 回执（甲臂 A-D 组 + 乙臂 E/F 组合并，43 断言）
+============================================================
+date: 2026-12-08
+命令: node scripts/selftest.mjs（纯 Node 无浏览器）
+分组: A/B/C/D=甲臂（配置侧）  E=乙臂报价映射  F=乙臂装配集成（ch24 判例①契约）
+
+PASS  A1 default state  (seat=seat-a trim=trim-a)
+PASS  A2 set merges patch  (only seatVariant changed)
+PASS  A3 ambient partial merge  (on kept, intensity updated)
+PASS  A4 subscribe broadcast  (calls=2)
+PASS  A5 unsubscribe works  (no callback after unsub)
+PASS  A6 non-whitelist field rejected  (quote write threw=true)
+PASS  A7 invalid variants rejected  (seat-x/trim-c threw)
+PASS  A8 intensity range enforced  (1.5/NaN/-0.1 all threw)
+PASS  A9 decoupled zero quote leak  (fields=seat/trim/ambient only)
+PASS  A10 state frozen readonly  (get() returns frozen object)
+PASS  B1 initial apply mounts defaults  (mounted=3)
+PASS  B2 seat switch effective  (scene holds seat-c, seat-a removed)
+PASS  B3 trim switch effective  (scene holds trim-b, trim-a removed)
+PASS  B4 change hook fired  (init mount + prev=seat-a→next=seat-c)
+PASS  B5 dispose clears scene  (scene children=0)
+PASS  B6 dispose releases all variants  (variants=6 geo=6 mat=6 tex=6)
+PASS  C1 off state aligned at create  (light hidden, emissive 0)
+PASS  C2 light path linkage  (intensity=3)
+PASS  C3 material path linkage  (emissive=0.6)
+PASS  C4 off falls back  (visible false, emissive 0)
+PASS  C5 full intensity mapping  (intensity 1 → gains exact)
+PASS  C6 dispose resets and removes  (light removed, emissive reset)
+PASS  D1 metadata matches generated  (all 6 variant rows identical)
+PASS  D2 family variant counts  (seat=3 trim=2 ambient=1)
+PASS  D3 prop triangles within ch11 limit  (seat+trim 5 variants all pass)
+PASS  E1 default quote lines  (lines=2 total=4700)
+PASS  E2 combo seat-a/trim-a  (total=4700)
+PASS  E3 combo seat-a/trim-b  (total=6100)
+PASS  E4 combo seat-b/trim-a  (total=7300)
+PASS  E5 combo seat-b/trim-b  (total=8700)
+PASS  E6 combo seat-c/trim-a  (total=10100)
+PASS  E7 combo seat-c/trim-b  (total=11500)
+PASS  E8 ambient row on-demand  (ambient=2600 total=7300)
+PASS  E9 intensity step mapping  (steps=800/1400/2000/2600/3200/3800 ok=6/6)
+PASS  E10 onChange fires and cache refreshes  (fired=1 first=seat-c)
+PASS  E11 dispose decouples from config  (no refresh after dispose)
+PASS  F1 assembled initial state  (mounted=4 total=4700)
+PASS  F2 variant→material→quote chain  (material linked, total=10100)
+PASS  F3 ambient full-chain sync  (light=3.5999999999999996 total=12700)
+PASS  F4a thresholds valid hysteresis  (bands positive)
+PASS  F4b HUD tier = judged tier  (d=1.5→high d=6→mid d=12→low)
+PASS  F5 dispose GPU zero coverage  (variants=6 geo=6 mat=6 tex=6)
+PASS  F6 dispose decouples chain  (quote frozen post-dispose, light removed=true)
+----------------------------------------
+ENV  node=v24.15.0 platform=win32 x64
+ENV  three installed=0.187.0
+TOTAL 43  PASS 43  FAIL 0
+exit=0

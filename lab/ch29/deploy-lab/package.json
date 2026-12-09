@@ -1,0 +1,12 @@
+{
+  "name": "deploy-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ch29 deploy-lab 演练仓：部署对象 dist/ 静态托管集成 + 监控采集（零依赖，纯 Node 内置模块）",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "collect": "node monitor/collect.mjs",
+    "selftest": "node test/selftest.mjs"
+  }
+}

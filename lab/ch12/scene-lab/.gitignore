@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/assets/*.glb
+screenshots/
+_work/
+__pycache__/

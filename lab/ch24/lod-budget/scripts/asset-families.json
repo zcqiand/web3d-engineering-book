@@ -1,0 +1,29 @@
+{
+  "note": "显存预算表输入样例：资产族清单（贴图宽高+几何顶点/三角数）。列名与 budget-script.mjs 输出字段逐字对齐（贴图项/几何项/合计，整数 MB）；本表即正文表 24-1 底稿。",
+  "families": [
+    {
+      "id": "statue-hero",
+      "name": "主广场雕像",
+      "textures": [{ "width": 2048, "height": 2048, "bytesPerPixel": 4, "count": 1 }],
+      "geometry": { "vertices": 48000, "triangles": 28000 }
+    },
+    {
+      "id": "pillar-row",
+      "name": "石柱群",
+      "textures": [{ "width": 512, "height": 512, "bytesPerPixel": 4, "count": 2 }],
+      "geometry": { "vertices": 24000, "triangles": 26000 }
+    },
+    {
+      "id": "ground-tiles",
+      "name": "地面贴图族",
+      "textures": [{ "width": 1024, "height": 1024, "bytesPerPixel": 2, "count": 3 }],
+      "geometry": { "vertices": 36000, "triangles": 71000 }
+    },
+    {
+      "id": "hillside-far",
+      "name": "远山背景",
+      "textures": [{ "width": 1024, "height": 1024, "bytesPerPixel": 4, "count": 1 }],
+      "geometry": { "vertices": 20000, "triangles": 39000 }
+    }
+  ]
+}

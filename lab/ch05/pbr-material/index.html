@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ch05 pbr-material</title>
+    <style>
+      body { margin: 0; overflow: hidden; background: #1a1a2e; }
+      #app canvas { display: block; }
+      /* 状态行与控制条固定左上角：文案由 main.ts 的 sync() 维护，控件值变更即时生效 */
+      .panel {
+        position: fixed; top: 12px; left: 12px; padding: 8px 12px;
+        color: #cfd2ff; background: rgba(10, 10, 26, 0.72); border-radius: 6px;
+        font: 13px/1.6 system-ui, sans-serif; pointer-events: auto;
+      }
+      .panel input[type="range"] { width: 160px; vertical-align: middle; }
+      .panel button {
+        margin-left: 8px; padding: 2px 10px; cursor: pointer;
+        color: #cfd2ff; background: #2a2a4a; border: 1px solid #4a4a7a; border-radius: 4px;
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- WebGL 挂载点：renderer 的 domElement 与参数面板都追加到这里 -->
+    <div id="app"></div>
+    <!-- type="module" 是 Vite HMR 的前提，普通 script 标签不走模块热更链路 -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

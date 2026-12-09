@@ -1,0 +1,29 @@
+ch026 terrain-sandbox 性能读数留档（帧率 / 首屏 / Draw Call 三项单独留档）
+============================================================
+date: 2026-12-09
+环境注: headless Chrome 158（HeadlessChrome/158.0.0.0）+ SwiftShader 软件渲染
+（--enable-unsafe-swiftshader），视口 1280x800；本环境读数不代表实机 GPU 性能，
+不设实机阈值不下实机结论（沿 ch23 四件套/ch25 制式）。
+harness: _work/_harness/grab.mjs 任务 E（puppeteer-core + 系统 Chrome headless）
+page: dist/index.html @ 127.0.0.1:5346（构建产物 hash 与装配臂交付口径一致，零重建）
+raw 凭据: _work/_harness/grab-results.json（perf 字段全读数可溯源）
+
+1. 帧率（rAF 计数法）
+   实测: 161 帧 / 5005ms，均值 32.2 fps（连续 5 秒 rAF 采样，headless 无垂直同步锁）。
+   HUD 侧 1 秒滚动窗口稳态读数: 28-34 fps 区间（sandbox-full 32 / terrain-only 变体 34 /
+   path-view 28 / hud-readout 32，各截图同帧留证）。
+   环境注: headless Chrome + SwiftShader 软渲，不代表实机 GPU 性能。
+
+2. 首屏（导航 → 可交互判据）
+   判据: goto 完成起算至 __ch26State 就绪且 renderer.info.render.calls>0（首帧已渲染），
+   轮询粒度 50ms，读数含静态资源加载。
+   实测: 205ms。
+   环境注: 本机静态服务（127.0.0.1，无网络开销口径）+ 同上软渲环境。
+
+3. Draw Call 数（renderer.info.render.calls，渲染后立即取数口径）
+   实测: 缺省态 4（地形 1 + 植被族 1 + 岩石族 1 + 巡检路径 1，背景色不计调用）；
+   treeDensity=0 变体页 3（植被族 0 实例不产生调用，每族恰一个 InstancedMesh 交叉印证）。
+   环境注: 调用计数与 GPU 无关，两环境口径一致；帧率面性能结论仍以实机实测轮为准。
+
+补充: 同参重跑帧率波动区间 29.3-32.2 fps（三轮实测，SwiftShader 软渲调度抖动，
+headless 基线读数仅供回归对照，不设阈值）。

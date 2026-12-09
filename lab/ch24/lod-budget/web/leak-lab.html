@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ch24 泄漏对照实验挂件</title>
+    <style>
+      body { margin: 0; background: #101623; color: #dfe6f3; font-family: system-ui, sans-serif; padding: 12px 20px; }
+      h1 { font-size: 18px; margin: 4px 0 8px; }
+      #stage canvas { display: block; }
+      #chart { display: block; margin-top: 10px; }
+      #summary { margin-top: 10px; font-size: 14px; line-height: 1.7; }
+      #note { margin-top: 6px; font-size: 12px; color: #8fa3c8; }
+    </style>
+  </head>
+  <body>
+    <h1>泄漏路径与规范释放路径对照实测</h1>
+    <div id="stage"></div>
+    <canvas id="chart" width="960" height="420"></canvas>
+    <div id="summary">实验运行中</div>
+    <div id="note">泄漏路径=卸载只解引用不 dispose；规范释放路径=释放管理器逐一 dispose（贴图、材质、几何）。计数读数=渲染器内存注册表实测。</div>
+    <script type="module" src="/src/leak-lab.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "note": "ch26 生态沙盘散布资产登记（prototype 元数据）：族名/变体/顶点数/面数。数值=程序化生成器 prototypes.ts 的实测统计（selftest D 组逐项对账，禁手填）；散布单件面数红线口径唯一权威=第 11 章（只引用判定，30000 三角面以内）。",
+  "families": [
+    {
+      "id": "tree",
+      "name": "植被族",
+      "variantCount": 1,
+      "variants": [
+        { "variant": "tree-a", "vertices": 116, "triangles": 60 }
+      ]
+    },
+    {
+      "id": "rock",
+      "name": "岩石族",
+      "variantCount": 1,
+      "variants": [
+        { "variant": "rock-a", "vertices": 240, "triangles": 80 }
+      ]
+    }
+  ]
+}

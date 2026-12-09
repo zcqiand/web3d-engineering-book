@@ -1,0 +1,46 @@
+ch025 configurator LOD 生效档切换实测留痕（headless 实测，raw 凭据）
+============================================================
+date: 2026-12-09
+环境注: headless Chrome 158（HeadlessChrome/158.0.0.0）+ SwiftShader 软件渲染（--enable-unsafe-swiftshader），读数不代表实机 GPU 性能
+harness: _work/_harness/grab.mjs（puppeteer-core + 系统 Chrome headless，制式沿 ch24 判例）
+page: dist/index.html（静态服务 _work/_harness/serve.mjs @ 127.0.0.1:5345，构建产物 hash=847d8f52b6421e02 本臂零重建）
+驱动方式: 无 ?dist 参数面（ch25 装配无该入口），改用滚轮推拉相机（OrbitControls dolly，
+方向零转动=同机位推拉）；档位序列取自 window.__ch25State.tier（LodController 实时输出，
+500ms 留痕周期），判定距离取 tierJudgedDistance，原始样本快照 _work/_harness/grab-results.json（lod.samples，55 个）
+档带口径: 装配层阈值 nearDown=4 / nearUp=3 / farDown=9 / farUp=8（滞回带宽 1 个世界单位）；
+初始判定距离 3.9 → 初始档=mid（控制器初档 low，首帧即升 mid）。ch25 生效面=整景呈现分辨率
+（high=1.0 / mid=0.75 / low=0.55 像素比），非 ch24 的按档换模。
+口径声明: 档位序列与切换触发距离为实测；像素比生效读数=canvas 后备缓冲尺寸实测；
+显存占用本装配无按档差异面，无档位显存读数（诚实注记，不编造）。
+
+[切换序列实测（单轮，t=页面加载起毫秒）]
+t=12ms   (start) -> mid  判定距离=3.914（初始机位，缓冲 960x600）
+t=1381ms mid -> high    判定距离=2.513（推近过 nearUp=3，缓冲 1280x800）
+t=4417ms high -> mid    判定距离=4.885（推远过 nearDown=4，缓冲 960x600）
+t=7541ms mid -> low     判定距离=11.213（推远过 farDown=9，缓冲 704x440）
+t=10131ms low -> mid    判定距离=6.444（推回低于 farUp=8 带内，缓冲 960x600）
+t=13012ms mid -> high   判定距离=2.656（推回低于 nearUp=3，缓冲 1280x800）
+全程序列: mid -> high -> mid -> low -> mid -> high（一个推拉往返覆盖三档全程双方向）
+
+[滞回防抖实测判定]
+- 近界（high/mid，带宽 1：nearDown=4 / nearUp=3）：退档触发距离 4.885、进档触发距离 2.513/2.656，
+  进退档触发距离间隔约 2.2~2.4 个世界单位，大于滞回带宽；
+- 远界（mid/low，带宽 1：farDown=9 / farUp=8）：退档触发距离 11.213、进档触发距离 6.444，
+  进退档触发距离间隔 4.8 个世界单位，大于滞回带宽；
+- 55 个连续样本（约 13 秒）内共六次切换、近远界各两次进档与两次退档，
+  边界往返零抖档（无同边界快速来回切换）。
+判定: 滞回防抖成立。
+
+[三档读数一行注（ch24 lod_reading_form 制式，生效面=呈现分辨率）]
+high 档：LOD 档位（high）· 像素比 1.0 · 后备缓冲实测 1280x800
+mid 档：LOD 档位（mid）· 像素比 0.75 · 后备缓冲实测 960x600
+low 档：LOD 档位（low）· 像素比 0.55 · 后备缓冲实测 704x440
+缓冲读数为 canvas width/height 属性实测（视口 1280x800、devicePixelRatio=1）；
+三族资产面数/顶点数为程序化生成参数确定值（登记见 src/assets/asset-families.json，
+不随档位变化——ch25 无按档换模面）。
+
+[同机位三联截图]
+shots/lod-high.png / lod-mid.png / lod-low.png（同尺寸 1280x800、同机位同光照方向，
+仅相机推拉距离不同，软件实拍·自动化截图）
+
+errors: favicon.ico 404（浏览器默认请求，页面自身资源零 404，页面脚本全程零报错）

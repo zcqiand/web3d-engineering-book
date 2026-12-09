@@ -1,0 +1,18 @@
+{
+  "target": "D:\\qiand-life\\1-projects\\xr-knowledge-suite\\output\\xr-know-023\\code\\web3d-engineering-book\\lab\\ch20\\animation-state\\assets\\robot-tier-a-animated.glb",
+  "options": {
+    "export_format": "GLB",
+    "export_animations": true,
+    "export_animation_mode": "ACTIONS",
+    "export_frame_range": false,
+    "export_force_sampling": true,
+    "export_optimize_animation_size": true,
+    "export_skins": true,
+    "use_selection": true,
+    "export_yup": true
+  },
+  "operator_result": "{'FINISHED'}",
+  "fps": 30,
+  "idle_frames": 91,
+  "walk_frames": 37
+}

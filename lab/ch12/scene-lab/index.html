@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>ch12 scene-lab</title>
+    <style>
+      /* 面板样式沿 ch09 判例：观测读数要叠在画布上仍然易读 */
+      body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; }
+      #app canvas { display: block; }
+      .panel {
+        position: fixed; top: 16px; left: 16px; z-index: 10;
+        background: rgba(20, 20, 34, 0.85); color: #e8e8f0;
+        padding: 12px 16px; border-radius: 8px; font-size: 13px;
+        max-width: 360px;
+      }
+      .panel a { color: #9aa8ff; margin-right: 10px; text-decoration: none; }
+      .panel a.active { color: #ffd66b; font-weight: 600; }
+      .panel .title { font-weight: 600; margin: 8px 0 4px; font-size: 14px; }
+      .panel .row { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
+      .panel .row span { color: #a0a4b8; }
+      .panel .row b.warn { color: #ff8a8a; }
+    </style>
+  </head>
+  <body>
+    <!-- WebGL 挂载点：renderer 的 domElement 会被追加到这里 -->
+    <div id="app"></div>
+    <!-- type="module" 是 Vite HMR 的前提，普通 script 标签不走模块热更链路 -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

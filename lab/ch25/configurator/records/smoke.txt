@@ -1,0 +1,24 @@
+ch025 configurator smoke 回执（禁词面/版本字面量/emoji 静态扫描）
+============================================================
+date: 2026-12-08
+命令: node scripts/smoke.mjs
+
+PASS  S1 zero "手动释放"  (clean)
+PASS  S1 zero "多细节层次"  (clean)
+PASS  S1 zero "实例化承载"  (clean)
+PASS  S1 zero "三对齐"  (clean)
+PASS  S1 zero "纹理"  (clean)
+PASS  S1 zero "可视化配置系统"  (clean)
+PASS  S1 zero "前七章"  (clean)
+PASS  S1 zero "L0"  (clean)
+PASS  S1 zero "L1"  (clean)
+PASS  S1 zero "L2"  (clean)
+PASS  S1b zero emoji  (clean)
+PASS  S2 zero version literals in source  (clean)
+PASS  S4 quote-mapper pure no three import  (pure logic testable)
+PASS  S4f integration assertions present in selftest  (ch24 判例①口径)
+PASS  S5 three version matches lock  (installed=0.187.0)
+----------------------------------------
+ENV  node=v24.15.0 platform=win32 x64
+TOTAL 15  PASS 15  FAIL 0
+exit=0

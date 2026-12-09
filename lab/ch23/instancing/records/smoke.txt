@@ -1,0 +1,29 @@
+
+> instancing-web@0.1.0 smoke
+> node scripts/smoke.mjs
+
+PASS  S1 zero "LOD"  (clean)
+PASS  S1 zero "显存"  (clean)
+PASS  S1 zero "批处理"  (clean)
+PASS  S1 zero "合并渲染"  (clean)
+PASS  S1 zero "DrawCall（无空格）"  (clean)
+PASS  S1 zero "性能分析"  (clean)
+PASS  S2 zero version literals in source  (clean)
+PASS  S3 合批 wordform present  (chinese original term used)
+PASS  S3b 手动合并 wordform present  (fallback route noted)
+PASS  S3c fairness note in scene module  (comparable readings)
+PASS  S3d fairness note in meter module  (same measurement basis)
+PASS  S4 Reading has name/value/unit  (triple fields)
+PASS  S4b draw calls source is renderer.info  (renderer stats)
+PASS  S4c window readings exported  (grab hook for headless)
+PASS  S5 TREE_COUNT constant present  (1000)
+PASS  S6 three version matches lock  (installed=0.187.0)
+PASS  S6b BatchedMesh exported in build  (real-state confirmed)
+PASS  S6c addInstance API present  (batched instance entry)
+PASS  S6d InstancedMesh exported in build  (symbol present)
+PASS  S6e renderer.info.render.calls exists  (stats field referenced)
+----------------------------------------
+ENV  node=v24.15.0 platform=win32 x64
+ENV  three installed=0.187.0
+TOTAL 20  PASS 20  FAIL 0
+exit=0

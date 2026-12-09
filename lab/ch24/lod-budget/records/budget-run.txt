@@ -1,0 +1,21 @@
+ch024 显存预算表复跑回执（估算口径，非实测）
+============================================================
+date: 2026-12-08
+环境注: 本回执为脚本复跑对账记录，数值全部为估算值（估算公式唯一权威=budget-script.mjs 头注释），
+非实测读数；实测证据见同目录 leak-run.txt / dispose-run.txt（浏览器实测，两者分列不混写）。
+命令: node scripts/budget-script.mjs --out _work/budget-rerun.md
+输入: scripts/asset-families.json（四资产族，未改动）
+
+[对账结果]
+复跑输出与 records/budget-table.md 逐字节一致（SHA-256 对账）：
+  复跑输出 _work/budget-rerun.md  SHA-256 = a1ec5ec7a953bd606fd14ccb5525b978ebb8bc1837364b6d65c54c82d551db12
+  在档 records/budget-table.md    SHA-256 = a1ec5ec7a953bd606fd14ccb5525b978ebb8bc1837364b6d65c54c82d551db12
+判定: 一致（表列名/整数 MB 口径未动，正文表 24-1 底稿与脚本输出逐位可复现）。
+
+[factfix 复跑（F3 处置后，2026-12-08）]
+输入变更: scripts/asset-families.json 道具两族三角形数 94000→28000（雕像）、47000→26000（石柱群）；
+顶点数与全部 MB 值禁动未动，场景/背景两族（地面 71000、远山 39000）未动。
+命令: node scripts/budget-script.mjs --out records/budget-table.md（在档表就地重产）
+对账: 四族 MB 行与合计 41 MB 与改前逐位一致，仅明细行三角形数同步为 28000/26000；
+  在档 records/budget-table.md  SHA-256 = d24ab2016d52a9cda030a30dd385572290d2c820fd56dd1185526e6aec87a72a
+判定: 一致（MB 逐位不变，正文表 24-1 底稿仍逐位可复现）。

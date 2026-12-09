@@ -1,0 +1,34 @@
+deploy-lab selftest —— 2026-12-08（本地演练环境，纯 Node 零依赖）
+A 组：集成面（部署对象 dist/ 消费 + 托管面起服）
+  pass  A1 部署对象来源锚句已登记（ch28 L530）
+  pass  A2 IOU-6 一句沿用式已落集成面
+  pass  A3 部署对象 dist/ 在盘
+  pass  A4 dist/index.html 在盘
+  pass  A5 index.html 引用构建产物 js
+  pass  A6 引用的 js 在盘且落在 serve_root 内
+  pass  A7 越界路径守门 403（../ 逃逸被拒）
+  pass  A8 正常路径解析落在 serve_root 内
+  pass  A9 GET / 返回 200 且为部署对象挂载页
+  pass  A10 GET / 托管的是 dist 构建产物（引用同盘 js）
+  pass  A11 GET 构建产物 js 返回 200 且 js MIME
+  pass  A12 不存在路径返回 404
+  pass  A13 真实 HTTP 越界请求被拒
+B 组：监控采集（阈值触发/不触发两路径）
+  pass  B1 阈值配置在盘且注明配置面身份
+  pass  B2 三项指标规则齐（帧率/帧耗时/首屏耗时）
+  pass  B3 不触发路径：样本内值判定零告警
+  pass  B4 不触发路径：帧率在阈值内零告警
+  pass  B5 触发路径：越阈值帧率判告警
+  pass  B6 触发路径：越阈值帧耗时判告警
+  pass  B7 触发路径：越阈值首屏耗时判告警
+  pass  B8 四件套制式：指标名+数值+单位+环境注记齐
+  pass  B9 告警行载明配置面身份（非权威口径）
+  pass  B10 同种子复跑零漂移
+  pass  B11 样本数×指标数=读数条数
+  pass  B12 收集面告警触发路径成立
+  pass  B13 收集面不触发路径成立（零告警指标零产出）
+C 组：词面纪律（本臂交付文件机检）
+  pass  C1 扫描覆盖交付文件
+  pass  C2 禁词零命中（全字扫描含单字项）
+----
+结果: pass=28 fail=0  （全过，exit 0）

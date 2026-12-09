@@ -1,0 +1,9 @@
+{
+  "deploy_object": "lab/ch28/twin-panel",
+  "serve_root": "../../ch28/twin-panel/dist",
+  "port": 5329,
+  "source_anchor": "chapter-028.md L530",
+  "source_anchor_text": "这套孪生面板工程落 lab/ch28/twin-panel，第 29 章上线闭环直接取用它作部署对象，构建与上线接入不再另起炉灶。",
+  "panel_source_touch": "zero —— 只消费在盘 dist/ 构建产物（vite build 链原样），面板源码与 dist/ 再生成均零触碰",
+  "dispose_note": "资源释放沿部署对象自带纪律（IOU-6 一句沿用式，裁2；twin-panel 已实现 dispose 面，本章零重讲）"
+}

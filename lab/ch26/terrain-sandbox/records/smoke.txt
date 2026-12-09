@@ -1,0 +1,32 @@
+ch026 terrain-sandbox smoke 回执（装配集成断言，F 组，装配侧产出）
+============================================================
+date: 2026-12-09
+命令: node scripts/smoke.mjs（纯 Node 无浏览器无 WebGL，ch24 判例①契约：集成检查入自测链）
+断言面: F1 地形网格在册  F2 两族实例计数与登记件一致  F3 巡检路径顶点数=waypoints+逐点贴地
+        F4 相机接入生效（配置覆写+frameObject 后目标在视锥内，验收口径）
+        F5 HUD 三项读数可取（实例数/Draw Call 数/帧率）  F6 装配链 dispose 全链
+        F7 main.ts 装配接线静态在册（浏览器面无头兜底，沿 ch25 S4f 制式）
+
+PASS  F1 terrain mesh in scene  (inScene=true vertices=14641 expected=14641)
+PASS  F2 family instance counts match registry  (trees=1000/1000 rocks=100/100 inScene=true)
+PASS  F3 patrol line vertices = waypoints, grounded  (vertices=8 waypoints=8 lift=0.8 grounded=true)
+PASS  F4a camera rig overrides applied  (fov=55 min=20 max=260)
+PASS  F4b frameObject target inside frustum  (target=(0.0,6.8,0.0) inside=true)
+PASS  F5 HUD three readouts available  (faces in main=true in page=true instances=1100)
+PASS  F6 assembly teardown releases all  (path(g/m)=1/1 families=1/1 terrain(m/g)=1/1 terrainMat/geo=1/1)
+PASS  F7 main.ts assembly wiring present  (terrain/scatter/path wiring + dispose mode ok)
+----------------------------------------
+ENV  node=v24.15.0 platform=win32 x64
+ENV  three installed=0.187.0
+TOTAL 8  PASS 8  FAIL 0
+exit=0
+
+词面勘误注记（comment-only 修复批 2026-12-09）: 头部与注记行「乙臂/卡面口径」词面已按
+全书口径中性化改写（上文即为修正后行），PASS/ENV/TOTAL 等断言数据行零触碰，
+勘误轨迹见 records/comment-fix.txt。
+
+注: F4 断言面=验收口径「目标在视锥内」。地形盒四角不纳入断言——ch7 取景算法按最大维度×
+    留白系数反算距离且保留初始俯视方向，陡俯视时机位侧近角可越出垂直半张角（实测俯角
+    32° > 27.5°），属算法保证面之外，非接线缺陷。相机复用件沿 ch25 判例逐字节摘录自
+    lab/ch07/camera-rig（仅 import 补 .ts 扩展名），沙盘尺度差异只落配置参数面。
+[勘误注记 2026-12-09] camera-rig 复用件相对 ch07 原件差异=出处头注 1 行+一处注释禁词中性化（层级→结构，L107），正文括注已按此口径补记。

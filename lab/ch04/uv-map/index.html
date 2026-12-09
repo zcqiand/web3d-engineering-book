@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ch04 uv-map</title>
+    <style>
+      body { margin: 0; overflow: hidden; background: #1a1a2e; }
+      #app canvas { display: block; }
+      /* 档位提示行固定在左上角：不做投影换算（随窗口宽高比漂移），文案由 main.ts 的 sync() 维护 */
+      .info {
+        position: fixed; top: 12px; left: 12px; padding: 6px 12px;
+        color: #cfd2ff; background: rgba(10, 10, 26, 0.72); border-radius: 6px;
+        font: 13px/1.6 system-ui, sans-serif; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- WebGL 挂载点：renderer 的 domElement 与档位提示行都追加到这里 -->
+    <div id="app"></div>
+    <!-- type="module" 是 Vite HMR 的前提，普通 script 标签不走模块热更链路 -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

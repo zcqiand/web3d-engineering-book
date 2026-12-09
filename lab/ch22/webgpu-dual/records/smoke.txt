@@ -1,0 +1,26 @@
+
+> webgpu-dual-web@0.1.0 smoke
+> node scripts/smoke.mjs
+
+PASS  S1 enableWebGPUFallback identifier present  (camelCase alias)
+PASS  S1b zero bare "fallbackSwitch" identifier  (no variant)
+PASS  S1c zero "降级开关" wordform  (forbidden wordform absent)
+PASS  S1d zero "fallback 开关" wordform  (forbidden wordform absent)
+PASS  S1e 回退开关 wordform present in comments/logs  (chinese original term used)
+PASS  S1f 降级 only as action/log word  (action/log usage only)
+PASS  S2 zero version literals in source  (clean)
+PASS  S3 WebGPURenderer branch present  (enhanced track built)
+PASS  S3b WebGLRenderer branch present  (baseline track built)
+PASS  S3c both tracks in same module  (paired)
+PASS  S4 wgsl module marked experimental  (annotation word present)
+PASS  S5 WGSL source only in wgsl-demo.ts  (clean)
+PASS  S6 three version matches lock  (installed=0.187.0)
+PASS  S6b exports map has ./webgpu  (WebGPURenderer entry)
+PASS  S6c exports map has ./tsl  (TSL entry)
+PASS  S6d WebGPURenderer exported in build  (symbol present)
+PASS  S6e wgslFn exported in tsl build  (symbol present)
+PASS  S6f NodeMaterial exported in build  (symbol present)
+----------------------------------------
+ENV  node=v24.15.0 platform=win32 x64
+ENV  in-process navigator.gpu = false (node runtime, browser face not testable here)
+TOTAL 18  PASS 18  FAIL 0

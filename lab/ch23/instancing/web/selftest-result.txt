@@ -1,0 +1,23 @@
+
+> instancing-web@0.1.0 selftest
+> node src/selftest.ts
+
+PASS  A1 baseline object count  (meshes=1000 const=1000)
+PASS  A2 baseline meshes independent  (all-distinct=true)
+PASS  A3 transforms deterministic  (seed rerun identical)
+PASS  A4 stage camera present  (fov=55)
+PASS  B1 component returns InstancedMesh  (instanceof ok)
+PASS  B2 instance count conserved  (instanced=1000 baseline=1000)
+PASS  B3 instance matrix buffer sized  (len=16000)
+PASS  B4 options keys are geometry/material/transforms  (API face stable)
+PASS  B5 shared geometry not cloned  (same reference)
+PASS  C1 BatchedMesh real-state construction  (constructed)
+PASS  C2 batched isBatchedMesh flag  (flag ok)
+PASS  C3 batched instance count conserved  (batched=1000 baseline=1000)
+PASS  D1 draw call reading shape  (Draw Call 数=1003 次/帧)
+PASS  D2 reading value is integer count  (integer)
+PASS  D3 frame rate stub ~60fps window  (帧率=60 fps)
+PASS  D4 frame rate stub ~10fps window  (帧率=10 fps)
+----------------------------------------
+TOTAL 16  PASS 16  FAIL 0
+exit=0

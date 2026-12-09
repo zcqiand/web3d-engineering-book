@@ -1,0 +1,32 @@
+
+> lod-budget-web@0.1.0 selftest
+> node src/selftest.ts
+
+PASS  A1 tier enum is high/mid/low  (high,mid,low)
+PASS  A2 thresholds valid hysteresis  (near 26<30 far 74<80)
+PASS  A3 monotonic retreat high,mid,low  (high,mid,low)
+PASS  A4 boundary round-trip no flicker  (switches=1 final=mid)
+PASS  A5 upgrade blocked inside band  (27 stays mid)
+PASS  A6 upgrade fires past band  (25.9 upgrades high)
+PASS  A7 low-mid band same shape  (73.9/79.9/80 ok)
+PASS  A8 controller callback order  (low>mid,mid>low)
+PASS  B1 concurrent requests dedup  (requests=1 pending=1)
+PASS  B2 waiting period keeps old state  (phase=loading old asset intact)
+PASS  B3 load completes to ready  (texture=256)
+PASS  B4 completions recorded once  (high)
+PASS  B5 request order reproducible  (high,low,mid)
+PASS  B6 release via manager three-step  (texture,material,geometry)
+PASS  B7 released slot back to idle  (idle)
+PASS  C1 three assets tracked  (geo=3 tex=3)
+PASS  C2 hook fires per kind in order  (texture,material,geometry)
+PASS  C3 memory drops after release  (geo=2 tex=2)
+PASS  C4 all released, counts to zero  (geo=0 tex=0)
+PASS  C5 leak path counts unchanged  (removed=true geo=1 tex=1)
+PASS  D1 script runs and table has four families  (rows=4 status=0)
+PASS  D2 hand-computed equals script output  (21/1/22 3/1/4 8/1/9 5/1/6)
+PASS  D3 grand total 41 MB  (41)
+PASS  D4 integer MB no decimals  (clean)
+PASS  D5 estimate-not-measured declared  (authority + estimate notes present)
+----------------------------------------
+TOTAL 25  PASS 25  FAIL 0
+exit=0

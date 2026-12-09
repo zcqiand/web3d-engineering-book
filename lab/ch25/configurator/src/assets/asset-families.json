@@ -1,0 +1,32 @@
+{
+  "note": "ch25 配置器资产族登记（资产族元数据）：族名/变体数/顶点数/面数/贴图尺寸。数值=程序化生成器 procedural-family.ts 的实测统计（selftest D 组逐项对账，禁手填）；座椅/内饰为道具类，面数红线判定口径唯一权威=第 11 章表 11-1（只引用不复算）。贴图边长均为 2 的幂。",
+  "families": [
+    {
+      "id": "seat",
+      "name": "座椅族",
+      "variantCount": 3,
+      "variants": [
+        { "variant": "seat-a", "vertices": 304, "triangles": 184, "textureSize": 512 },
+        { "variant": "seat-b", "vertices": 328, "triangles": 196, "textureSize": 512 },
+        { "variant": "seat-c", "vertices": 376, "triangles": 220, "textureSize": 1024 }
+      ]
+    },
+    {
+      "id": "trim",
+      "name": "内饰族",
+      "variantCount": 2,
+      "variants": [
+        { "variant": "trim-a", "vertices": 48, "triangles": 24, "textureSize": 512 },
+        { "variant": "trim-b", "vertices": 72, "triangles": 36, "textureSize": 1024 }
+      ]
+    },
+    {
+      "id": "ambient",
+      "name": "氛围灯族",
+      "variantCount": 1,
+      "variants": [
+        { "variant": "strip-a", "vertices": 72, "triangles": 36, "textureSize": 64 }
+      ]
+    }
+  ]
+}

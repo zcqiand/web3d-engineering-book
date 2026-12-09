@@ -1,0 +1,12 @@
+# node
+node_modules/
+
+# build output
+dist/
+out/
+
+# chapter-level temp areas (章级临时区不入库)
+lab/**/_work/
+
+# lockfiles stay committed; nothing else excluded by default
+__pycache__/

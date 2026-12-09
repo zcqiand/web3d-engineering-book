@@ -1,0 +1,32 @@
+资产批处理核验报告（第 19 章批处理脚本，形态消费第 11 章 asset-check）
+来源目录：D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch18/ai-texture-rig/assets
+样本 4 件：合格 1 / 警告 0 / 阻断 3，退出码 2
+
+[阻断] metallicRoughness.png —— 阻断级（不可入库）
+  阻断  命名：1 个名称不合小写连字符风格：文件名 「metallicRoughness.png」
+  通过  贴图尺寸：metallicRoughness.png 1024×1024
+
+[合格] normal-derived.png —— 合格（零阻断零警告）
+  通过  命名：文件名与内部名称均符合小写连字符风格
+  通过  贴图尺寸：normal-derived.png 1024×1024
+
+[阻断] robot-tier-a-rigged.glb —— 阻断级（不可入库）
+  阻断  命名：36 个名称不合小写连字符风格：节点名 「bone_5」、「bone_4」、「bone_12」等 35 个；材质名 「Material」
+  通过  面数：三角面数实测 20492（警告线 30000，阻断线 50000）
+  通过  贴图尺寸：tmp8gkjrrva 1024×1024
+  通过  材质完整性：1 个网格图元全部挂接有效材质且基础色通道有值
+
+[阻断] robot-tier-a-textured.glb —— 阻断级（不可入库）
+  阻断  命名：3 个名称不合小写连字符风格：节点名 「geometry_0」；网格名 「geometry_0」；材质名 「gen_mat」
+  通过  面数：三角面数实测 20492（警告线 30000，阻断线 50000）
+  通过  贴图尺寸：(未命名贴图#bufferView2) 1024×1024
+  通过  贴图尺寸：(未命名贴图#bufferView3) 1024×1024
+  通过  贴图尺寸：(未命名贴图#bufferView4) 1024×1024
+  通过  材质完整性：1 个网格图元全部挂接有效材质且基础色通道有值
+
+
+---- 实跑元信息（脚本外追加，非脚本输出） ----
+exit_code=2
+command=python -X utf8 asset_batch_check.py ../../../ch18/ai-texture-rig/assets --report report-sample.json
+来源目录=D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch18/ai-texture-rig/assets（ch18 AI 产物四件：2 png + 2 glb）
+运行日期=2026-12-08

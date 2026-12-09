@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ch14 cadquery-parts</title>
+    <style>
+      /* 读数面板固定左上角：加载完成前显示「加载中」，完成后换成实测读数，
+         截图链靠这段文字判定加载完成时机 */
+      #stats {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        background: rgba(15, 15, 30, 0.75);
+        color: #e8e8f0;
+        font: 13px/1.8 monospace;
+        border-radius: 6px;
+        z-index: 10;
+      }
+      #stats .row span { opacity: 0.7; margin-right: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="stats">加载中…</div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

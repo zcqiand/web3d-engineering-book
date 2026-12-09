@@ -1,0 +1,39 @@
+ch023 三态实测原始读数留档（headless 实测，raw 凭据）
+============================================================
+date: 2026-12-08
+harness: _work/_harness/grab.mjs（puppeteer-core + 系统 Chrome headless，制式沿 ch22 判例）
+page: web/dist/index.html?mode=baseline|instanced|batched（arm1 构建产物，静态服务 _work/_harness/serve.mjs @ 127.0.0.1:5323）
+读数源: window.__ch23Readings（页面 2 秒帧率窗跑完后写入；探针取自已加载 http 页）
+原始快照: _work/_harness/grab-results.json（env + 三态 readings + 状态行 + errors 逐条）
+复跑核验: 全链共跑两轮（20:38 / 20:41），两轮三态读数逐位一致。
+
+[运行环境实测值]
+userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+渲染环境: 无头浏览器软件渲染（SwiftShader，--enable-unsafe-swiftshader），帧率读数不代表实机 GPU 性能
+分辨率: 1280x720（viewport 与 window-size 一致）
+three 版本: 0.187.0（web/package.json 锁定基线口径）
+场景常量: TREE_COUNT=1000（同一场景、同一机位、同一光照，三态同批实测）
+
+[mode=baseline（改造前，千份独立 Mesh）]
+状态行: 形态=baseline 物件数=1000 · Draw Call 数（754 次/帧） · 帧率（31 fps）
+Draw Call 数（754 次/帧）——首帧后渲染统计计数；1000 份 Mesh 全量建入场景，视锥剔除后视外物件不产生绘制指令，实绘 754
+帧率（31 fps）——2 秒窗帧计数折算；无头浏览器软件渲染环境注：读数如实记录，不冒充实机帧率
+errors: Failed to load resource: 404（浏览器默认 favicon.ico 请求，页面自身资源零 404；页面脚本渲染全程零报错）
+screenshot: screenshots/baseline.png
+
+[mode=instanced（改造后，InstancedMesh 一份网格千份实例）]
+状态行: 形态=instanced 实例数=1000 · Draw Call 数（2 次/帧） · 帧率（31 fps）
+Draw Call 数（2 次/帧）——首帧后渲染统计计数
+帧率（31 fps）——2 秒窗帧计数折算；无头浏览器软件渲染环境注：软件渲染下 CPU 端提交开销不构成瓶颈，三态帧率读数持平属实测事实，如实记录
+errors: (无)
+screenshot: screenshots/instanced.png
+
+[mode=batched（改造后，BatchedMesh 一个批次绘制对象）]
+状态行: 形态=batched 批内物件数=1000 · Draw Call 数（2 次/帧） · 帧率（31 fps）
+Draw Call 数（2 次/帧）——首帧后渲染统计计数
+帧率（31 fps）——2 秒窗帧计数折算；无头浏览器软件渲染环境注：同上，如实记录
+errors: (无)
+screenshot: （本态不在双态截图范围，卡面只要求 baseline/instanced 双态截图）
+
+[自检]
+双态截图帧内渲染正常：baseline.png 与 instanced.png 均见千株树体落地、同机位同光照，状态行读数与 window.__ch23Readings 一致。

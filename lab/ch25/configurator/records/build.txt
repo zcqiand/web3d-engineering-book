@@ -1,0 +1,22 @@
+ch025 configurator build 回执（tsc + vite，工艺沿 ch24）
+============================================================
+date: 2026-12-08
+命令: npm run build（tsc --noEmit exit 0 + vite build）
+
+> configurator-web@0.1.0 build
+> tsc && vite build
+
+vite v8.4.1 building client environment for production...
+✓ 19 modules transformed.
+dist/index.html                  2.23 kB │ gzip:   1.06 kB
+dist/assets/index-CgfJnkpy.js  574.80 kB │ gzip: 143.63 kB
+✓ built in 37.11s
+
+产物 hash（sha256）:
+dist/index.html                0b5fb938cb02fdc65d4b219914a3b457aca0c1a32e976434f17cc14a45e7e9e7
+dist/assets/index-CgfJnkpy.js  847d8f52b6421e028d43a4ed6ae530d560377b79d622d46daba847d2f779aeea
+
+注: 构建产物不入 git（工程 .gitignore 已含 dist/ 与 node_modules/）；chunk>500kB 提示为
+    three 单包基线体量，沿 ch24 口径不拆包。
+exit=0
+乙臂（工程·报价侧+装配）落盘回执 2026-12-08

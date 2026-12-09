@@ -1,0 +1,51 @@
+ch024 auto 模式档位切换实测留痕（headless 实测，raw 凭据）
+============================================================
+date: 2026-12-08
+环境注: headless Chrome 158（HeadlessChrome/158.0.0.0）+ SwiftShader 软件渲染（--enable-unsafe-swiftshader），读数不代表实机 GPU 性能
+harness: _work/_harness/grab.mjs（puppeteer-core + 系统 Chrome headless，制式沿 ch23 判例）
+page: web/dist/index.html?mode=auto（静态服务 _work/_harness/serve.mjs @ 127.0.0.1:5333）
+采样方式: 无头轮询 HUD 每 100ms，连续 26 秒（覆盖 autoDistance 正弦全周期 2π/0.35≈17.95s 加余量），
+          共采 237 个样本；档位切换序列取自 HUD 档位字段（判定档，LodController 实时输出），
+          原始样本快照 _work/_harness/grab-results.json（switch.samples）
+口径声明: 档位序列与切换触发距离为实测；面数为程序化生成参数的确定值；
+          显存占用为估算值（口径见下），实测与估算分列不混写。
+
+[切换序列实测（单轮，t=页面加载起毫秒）]
+t=324ms   low -> mid   触发距离=63.5（相机由远推近途中）
+t=1297ms  mid -> low   触发距离=80.2（推远过 farDown=80）
+t=8468ms  low -> mid   触发距离=69.0（拉回低于 farUp=74 带内）
+t=11284ms mid -> high  触发距离=22.9（推近低于 nearUp=26）
+t=16269ms high -> mid  触发距离=30.4（推远过 nearDown=30）
+t=19421ms mid -> low   触发距离=83.4（再推远过 farDown=80）
+全程序列: low -> mid -> low -> mid -> high -> mid -> low（一个推拉周期覆盖三档全程）
+
+[滞回防抖实测判定]
+- 近界（high/mid，带宽 4：nearDown=30 / nearUp=26）：退档触发距离 30.4、进档触发距离 22.9，
+  进退档触发距离间隔 7.5 个世界单位，大于滞回带宽；
+- 远界（mid/low，带宽 6：farDown=80 / farUp=74）：退档触发距离 80.2、进档触发距离 69.0，
+  进退档触发距离间隔 11.2 个世界单位，大于滞回带宽；
+- 237 个连续样本（26 秒，约 1.45 个推拉周期）内近界各只有一次进档与一次退档，远界两次进档与两次退档，
+  相邻切换最小时间间隔 973 毫秒，边界往返零抖档（无同边界快速来回切换）。
+判定: 滞回防抖成立。
+
+[三档读数一行注（lod_reading_form 制式）]
+high 档：LOD 档位（high=3 档）· 三角面数（12288 面）· 显存占用估算（约 538 KB）
+mid 档：LOD 档位（mid=2 档）· 三角面数（3072 面）· 显存占用估算（约 136 KB）
+low 档：LOD 档位（low=1 档）· 三角面数（384 面）· 显存占用估算（约 28 KB）
+估算口径: 显存占用=几何（顶点数×32 字节）+ 贴图（边长²×每像素 4 字节×mipmap 系数 4/3），
+公式沿 scripts/budget-script.mjs 唯一权威口径；三档顶点数/面数/贴图边长为
+asset-family.ts 程序化生成参数的确定值（high 96x64 段/256 贴图、mid 48x32/128、low 16x12/64）。
+档位判定、切换序列与截图为无头环境实测；显存占用为估算值非实测。
+
+[定距对照档位判定实测（?mode=manual&dist=N，三档各一）]
+?dist=10：判定档=high 生效档=high（HUD 与 window.__ch24State 一致）
+?dist=40：判定档=mid 生效档=mid
+?dist=90：判定档=low 生效档=low
+同机位三联截图: shots/lod-high.png / lod-mid.png / lod-low.png（同尺寸 1280x800、同机位同光照，
+仅相机距离不同，软件实拍·自动化截图）
+
+[复跑核验]
+修复后全链共跑两轮：两轮切换序列同为六次切换、序列形态一致（low->mid->low->mid->high->mid->low），
+两轮泄漏/释放终态计数逐位一致（见 leak-run.txt / dispose-run.txt 复跑节）。
+
+errors: favicon.ico 404（浏览器默认请求，页面自身资源零 404，页面脚本全程零报错）

@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "D:/qiand-life/1-projects/xr-knowledge-suite/output/xr-know-023/code/web3d-engineering-book/lab/ch22/webgpu-dual",
+  "configFile": null,
+  "mode": "development",
+  "pid": 21244,
+  "startTime": "win32:639323253672329607",
+  "urls": {
+    "local": [
+      "http://localhost:5302/"
+    ],
+    "network": []
+  }
+}

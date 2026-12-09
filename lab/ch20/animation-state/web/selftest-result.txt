@@ -1,0 +1,18 @@
+
+> animation-state-web@0.1.0 selftest
+> node src/selftest.ts
+
+PASS  A1 状态注册  (states=idle,walk)
+PASS  A1b 初始无当前态  (current=null)
+PASS  A2 初始态播放  (current=idle w_idle=1.000)
+PASS  A3 switchTo 进入过渡态  (current=walk transitioning=true)
+PASS  A4 过渡中权重交叉  (w_idle=0.500 w_walk=0.500)
+PASS  A5 切换后单态播放  (transitioning=false w_idle=0 w_walk=1)
+PASS  A5b 过渡记录清空  (transition=null)
+PASS  A6 当前态驱动位姿  (z: 0.000 -> 0.100)
+PASS  A6b 默认过渡时长生效  (progress=0.000)
+PASS  A6c 切回 idle 单态  (w_idle=1)
+PASS  A7 幂等切换  (no-op)
+PASS  A7b 未注册态抛错  (throwOnUnknownState=true)
+----------------------------------------
+TOTAL 12  PASS 12  FAIL 0

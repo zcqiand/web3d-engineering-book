@@ -1,0 +1,32 @@
+{
+  "hash": "3ee832f7",
+  "configHash": "2dbf657b",
+  "lockfileHash": "e3b0c442",
+  "browserHash": "ba81ddbb",
+  "optimized": {
+    "three": {
+      "src": "../../web/node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "173d4777",
+      "needsInterop": false
+    },
+    "three/tsl": {
+      "src": "../../web/node_modules/three/build/three.tsl.js",
+      "file": "three_tsl.js",
+      "fileHash": "7364947b",
+      "needsInterop": false
+    },
+    "three/webgpu": {
+      "src": "../../web/node_modules/three/build/three.webgpu.js",
+      "file": "three_webgpu.js",
+      "fileHash": "b69ed737",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "three.core-B2NCa1tc": {
+      "file": "three.core-B2NCa1tc.js",
+      "isDynamicEntry": false
+    }
+  }
+}

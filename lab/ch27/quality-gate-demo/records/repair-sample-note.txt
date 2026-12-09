@@ -1,0 +1,15 @@
+repair-sample 复检对照注记
+==========================
+
+对象：assets/prop-statue-b.glb「面数超标」疑似项（详见 reports/repair-sample.md）。
+
+本次全链复检（records/run-full.txt 同源报告）对照读数：
+  面数超标 SUSPECT —— 三角面数实测 34848，落警告线 30000 与阻断线 50000
+  之间的预警带（confidence 0.47），建议复核
+  规则引擎面数 WARN —— 三角面数实测 34848，落在警告区间（30000，50000]，
+  可入库须整改
+
+处置边界：精修（体素重拓扑降面）不在本 demo 臂范围内，指向 ch16 精修线
+「体素重拓扑」工序（web3d-engineering-book/lab/ch16/ai-refinery/ 的
+blender/voxel_topo.py）。本样本未做任何修复，资产保持原样，后续复检以
+再跑 run_gate.py 的最新读数为准。

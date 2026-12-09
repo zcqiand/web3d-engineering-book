@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>AnimationMixer 状态机播放·真实资产</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #1a1a24; color: #eee; }
+      #hud { position: fixed; top: 12px; right: 12px; z-index: 10; background: rgba(10, 10, 18, 0.75);
+             padding: 10px 14px; border-radius: 6px; font-size: 14px; min-width: 160px; }
+      #hud .row { display: flex; justify-content: space-between; gap: 16px; line-height: 1.7; }
+      #hud span { color: #9cc; }
+      #hud b { font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <div id="hud"><div class="row"><span>加载中…</span></div></div>
+    <div id="app"></div>
+    <script type="module" src="/src/main-real.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "fail_bone": "bone_28",
+  "parent_bone": "bone_27",
+  "pose_angle_deg": 60.0,
+  "captured_verts": 6500,
+  "total_weight_before": 3116.12135,
+  "total_weight_after": 3116.12135,
+  "render_engine": "BLENDER_WORKBENCH",
+  "camera_lens_mm": 60,
+  "resolution": [
+    900,
+    700
+  ]
+}

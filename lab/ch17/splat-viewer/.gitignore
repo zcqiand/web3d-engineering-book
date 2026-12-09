@@ -1,0 +1,5 @@
+node_modules/
+dist/
+
+# 训练产出 .ply 属临时区大件，不入随书仓（源件在 chapters/_work/ch017-data/）
+public/assets/splats/*.ply

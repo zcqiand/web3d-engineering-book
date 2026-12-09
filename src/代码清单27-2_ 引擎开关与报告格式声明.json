@@ -1,0 +1,8 @@
+  "engine": {
+    "rule_engine": { "enabled": true },
+    "ai_engine": { "enabled": false, "entry": "run_ai_checks" }
+  },
+  "report": {
+    "schema": "quality-gate/report@1.0",
+    "formats": ["json", "markdown"]
+  },

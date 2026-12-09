@@ -1,0 +1,10 @@
+[PASS] S1 真实 glb 加载完成，初始态建立 current=idle | stateNames=["idle","walk"]
+[PASS] S2 切换前：idle 单态播放（current=idle，无过渡，idle 权重满值） | {"current":"idle","isTransitioning":false,"transition":null,"idle":1,"walk":1}
+[PASS] S3 切换后瞬时：进入过渡态（current=walk，isTransitioning=true，from=idle） | {"current":"walk","isTransitioning":true,"transition":{"from":"idle","to":"walk","progress":0.027666666507720948},"idle":0.9723333716392517,"walk":0.027666639536619186}
+[PASS] S4 过渡中段：两态混合权重交叉（均严格处于开区间 (0,1)） | {"current":"walk","isTransitioning":true,"transition":{"from":"idle","to":"walk","progress":0.3316666666666667},"idle":0.6683333516120911,"walk":0.33166661858558655}
+[PASS] S5 过渡完成：walk 独占播放（权重 walk=1，idle=0，过渡记录清空） | {"current":"walk","isTransitioning":false,"transition":null,"idle":0,"walk":1}
+[PASS] S6 过渡中重复切当前态幂等（无异常，过渡继续推进） | {"current":"idle","isTransitioning":true,"transition":{"from":"walk","to":"idle","progress":0},"idle":0,"walk":1}
+[PASS] S7 切回 idle 完成：idle 独占（权重 idle=1，walk=0） | {"current":"idle","isTransitioning":false,"transition":null,"idle":1,"walk":0}
+[PASS] S8 未注册态 switchTo 抛错（不污染当前态）
+[PASS] S9 页面零脚本错误 | clean
+TOTAL 9 PASS 9 FAIL 0

@@ -1,23 +1,30 @@
-# Web 3D 资产工程 - 代码清单
+# Web 3D 资产工程：Three.js × Blender 全链管线 - 代码清单
 
 ## 关于本书
 
-《Web 3D 资产工程：Three.js × Blender 全链管线》——打通「建模→AI 资产管线→资产交换→渲染→CI 质检交付」全链的 Web 3D 工程书，前端与客户端开发系列作品。目标读者：有前端或编程基础、想进 3D 可视化/数字孪生方向的工程师。
+《Web 3D 资产工程》（副题：Three.js × Blender 全链管线）面向 Web 3D 生产中被多数教材跳过的一段路：资产从建模软件到浏览器之间的工程环节。数字孪生大屏、电商配置器、BIM 网页化这类项目的返工，大多不在渲染代码里，而在资产环节——坐标系错位、贴图丢失、面数超标、AI 生成的模型带着破面直接进场景。这些问题有一个共同点：靠多学几个渲染 API 解决不了。本书以「建模层 → AI 资产管线 → 资产交换层 → 渲染交互层 → CI 质检交付」全链为主线，按五卷 30 章走完整条链，把质检红线、翻车排查 SOP、AI 资产入库门禁落成可复制的清单与脚本。
+
+全书覆盖：建模与程序化生成（Blender、Geometry Nodes、CadQuery）、坐标系与单位对齐、glTF/USD 资产交换规范与 Draco/KTX2 压缩流水线、质检红线与自动检查、五章 AI 专章（图转 3D 工具链、AI 精修与烘焙、摄影测量与 3DGS、生成式贴图与自动绑定、LLM 辅助开发）、骨骼动画与着色器、WebGPU 渲染管线、实例化合批与 LOD 内存预算，最后以四个可上线的实战案例收口：智能舱室配置器、生态地形生成器、AI 资产质检流水线、轻量数字孪生台。
+
+读者画像：有前端或编程基础、想进入 3D 可视化 / 数字孪生方向的工程师（中初级为主），以及已经在用图转 3D、生成式贴图等工具、需要给 AI 生成资产建立入库标准的 3D 团队。读者需要能读懂 TypeScript 代码并有基本的命令行使用经验；不要求 3D 建模经验，Blender 与 CadQuery 的使用在书内按需讲解。
 
 ## 本书特点
 
-- 全链视角：建模→AI 资产管线→资产交换→渲染交互→CI 质检交付，一书走完 Web 3D 生产全程
-- AI 赋能五连章：AI 生成 3D、精修烘焙、摄影测量 3DGS、AI 贴图动画、LLM 赋能开发
-- 资产质检红线 checklist、翻车排查 SOP、AI 资产入库 CI 门禁，全部给成可复制脚本
-- 四大实战案例可跑可上线；WebGL2 基线 + WebGPU 增强双轨渲染
+- 全链单册走完：建模 → AI 资产管线 → 资产交换 → 渲染交互 → CI 质检交付，五卷 30 章相互衔接，术语与规范前后一致，不需要在三份材料之间来回对照。
+- 五章 AI 专章覆盖完整 AI 管线：图转 3D 工具链、AI 精修与烘焙、摄影测量与 3DGS、AI 贴图与动画、LLM 辅助开发——AI 生成的资产经过规范管线修到质检达标入库，而不是生成完直接进场景。
+- 三件 API 教程不给的内容落成脚本：资产质检红线 checklist、翻车排查 SOP、AI 资产入库 CI 门禁；脚本独立成仓交付，支持检查模式与退出码约定，可直接接入团队 CI。
+- 每章以可跑工程收尾：每章有明确的可运行交付物；四个实战案例（舱室配置器、地形生成器、AI 质检流水线、数字孪生台）各为独立可上线工程。
+- 版本逐项实测锁定：全书 API 以 three@0.187.0 为基线，依赖版本以随书仓 version-lock.json 为准、逐项实测落盘；WebGPU 相关内容标注实验性，每处给出 WebGLRenderer 回退路径。
+- 章级验证工程随书交付：主示例仓按 lab/chNN/ 目录组织章级工程，各工程独立可运行。
 
 ## 案例仓库
 
-| 仓库名 | 说明 |
-| :--------- | :------------- |
-| asset-pipeline-scripts | 资产管线脚本仓：gltf-transform 质检、Blender 批处理、CadQuery 建模、CI 门禁脚本 |
+| 仓库名                   | 说明                                                                                     |
+| :----------------------- | :--------------------------------------------------------------------------------------- |
+| web3d-engineering-book   | 主示例仓：全书章级可跑工程（lab/chNN/）与四个实战案例，各工程独立可运行                     |
+| asset-pipeline-scripts   | 资产管线脚本仓：质检红线检查、glTF 压缩流水线、批量处理等脚本，独立成库，可直接接入团队 CI   |
 
-> 案例仓库独立运行、包含完整测试与 CI，见本账号下同名仓库。
+> 勘误与反馈：https://github.com/zcqiand/web3d-engineering-book/issues
 
 ## 代码清单说明
 
@@ -26,21 +33,29 @@
 ### 运行环境
 
 ```bash
+# 渲染基线：three@0.187.0（npm）；构建：vite@8.4.1；语言：TypeScript 7.0.2
+# 资产处理：@gltf-transform/core@4.5.1（含 functions/cli 同版本族）；Draco 编码器 draco3dgltf@1.5.9；meshopt 编码器 meshoptimizer@1.3.0；KTX2 转码工具 KTX-Software 4.4.2
+# 建模与 CAD：Blender 5.2 LTS（内置 Python 3.13）；CadQuery 2.8.0（pip）
+# Node.js 与 Python 的安装要求以仓内各工程的 package.json 与 README 为准；全部锁定版本清单见主示例仓 version-lock.json
+
+# 克隆主示例仓
+git clone https://github.com/zcqiand/web3d-engineering-book.git
+cd web3d-engineering-book
+
+# 章级工程按 lab/chNN/ 目录组织、各自独立运行，进入对应工程目录后：
 npm install
 npm run dev
+
+# 资产管线脚本仓（可选，独立安装）
+git clone https://github.com/zcqiand/asset-pipeline-scripts.git
+cd asset-pipeline-scripts
+# 按仓内 README 安装（npm 与 pip 两侧依赖相互独立）
 ```
 
 ### 目录结构
 
 ```
 src/
-  （代码清单随写作进度填充）
-lab/
-  （章级验证工程，按 lab/chNN/<工程名>/ 组织，各工程独立可运行）
+├── 代码清单1-* … 代码清单29-*   # 第 1-29 章，共 110 个清单文件（命名「代码清单N-M_ 描述.扩展名」）
+└── extracted_code_manifest.json   # 全部清单索引（title/lang/chapter_file/line/extracted_file/source）
 ```
-
-### lab 约定
-
-- 章级验证工程一律放 `lab/chNN/<工程名>/`，一章可含多个工程
-- 各工程独立可运行，自带 `.gitignore` 排除构建产物
-- 验证工程与 `src/` 代码清单分治；书稿中 `source=` 绑定写仓内相对路径

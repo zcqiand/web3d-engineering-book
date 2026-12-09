@@ -1,0 +1,11 @@
+PASS  S1 attach returns handle with ShaderMaterial  (meshes=6)
+PASS  S1b all meshes share mounted material  (shared=true)
+PASS  S2 uProgress advances monotonically  (0.000->0.250->0.500->0.750->1.000)
+PASS  S2b uScanCenter follows monotonically  (0.000->2.224)
+PASS  S3 uTime accumulates via update  (uTime=1)
+PASS  S3b uProgress frozen without autoAdvance  (uProgress=1)
+PASS  S4 dispose restores original materials  (restored=true)
+PASS  S4b double dispose is no-op  (no throw)
+PASS  S5 remount after dispose works  (new material instance)
+PASS  S5b pass chain order intact  (RenderPass>UnrealBloomPass>OutputPass)
+TOTAL 10 PASS 10 FAIL 0

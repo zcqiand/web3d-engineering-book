@@ -1,0 +1,1 @@
+blender.exe --background --python scripts/blender/make_pbr.glb.py

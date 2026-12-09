@@ -1,0 +1,84 @@
+ch025 configurator 上线验收清单执行记录（实测臂执行，三类分组逐项）
+============================================================
+date: 2026-12-09
+环境注: headless Chrome 158（HeadlessChrome/158.0.0.0）+ SwiftShader 软件渲染
+（--enable-unsafe-swiftshader），视口 1280x800；本环境读数不代表实机 GPU 性能。
+harness: _work/_harness/grab.mjs（puppeteer-core + 系统 Chrome headless，制式沿 ch24 判例）
+page: dist/index.html（静态服务 @ 127.0.0.1:5345，构建产物 hash=847d8f52b6421e02 本臂零重建）
+raw 凭据: _work/_harness/grab-results.json（全部读数可溯源）；页面全程零脚本报错
+（唯一 errors=favicon.ico 404，浏览器默认请求非页面资源）。
+
+[三类分组逐项]（每项=判据 + 实测读数或核验动作 + 过/不过）
+
+■ 一、性能
+1. 帧率（均值读数）
+   判据: 页面运行态 rAF 连续采样成立、采样窗内无停帧（headless 基线读数留档，
+   不设实机阈值——SwiftShader 软渲读数不得当实机性能结论）。
+   实测: 161 帧 / 5002ms，均值 32.2 fps（rAF 计数法，headless 无垂直同步锁）。
+   环境注: headless Chrome + SwiftShader，不代表实机 GPU 性能。
+   判定: 过（读数取得且采样窗零停帧零报错；实机性能不下结论）。
+2. 首屏（读数）
+   判据: 导航起至「状态留痕出口可取数 + 报价单 HUD 出数」即首屏可交互。
+   实测: 804ms（goto 完成起算至 __ch25State 就绪 + #quote-total 出数，
+   轮询粒度 50ms，读数含静态资源加载）。
+   环境注: 同上（本机静态服务、无网络开销口径）。
+   判定: 过（可交互判据达成）。
+
+■ 二、交互
+3. 切换手感自动化代理（切换响应时延 + 生效档收敛序列断言）
+   判据: 点击 -> HUD 文案刷新（订阅广播同步面，rAF 轮询粒度）为响应时延；
+   点击 -> 场景挂载生效（__ch25State.applied 到位）为生效收敛断言
+   （留痕周期 500ms，读数按该格点量化）。
+   实测（三次切换，raw 见 grab-results.json latency）:
+     seat-a -> seat-b:  HUD 45ms · 生效收敛 155ms · 报价联动 4700->7300
+     trim-a -> trim-b:  HUD 43ms · 生效收敛 505ms · 报价联动 7300->8700
+     seat-b -> seat-c:  HUD 37ms · 生效收敛 499ms · 报价联动 8700->11500
+   序列断言: 三次切换 applied 逐次到位（seat-seat-b / trim-trim-b / seat-seat-c），
+   换挂差量面正确（族内旧变体摘除、新变体挂载，未挂族保持不动）。
+   环境注: 同上。
+   判定: 过（时延读数亚帧级 + 收敛序列断言全过；505/499ms 为留痕格点量化非真实时延上限）。
+4. 变体切换画面对照（同机位成对）
+   判据: 换配前后同机位（相机零动作）画面可对照、HUD 配置行同步刷新。
+   实测: shots/variant-a.png / variant-b.png（1280x800，seat-a -> seat-c，
+   相机零动作）；ambient-off.png / ambient-on.png（1280x800，氛围灯关 -> 开·强度 0.6，
+   灯带发光 + 材质联动 + 报价增行 2600 均在画面可核）。
+   判定: 过。
+5. LOD 生效档切换
+   判据: 三档生效序列取得 + 滞回防抖成立（明细与 raw 见 records/lod-run.txt）。
+   实测: 六次切换覆盖三档双方向（mid->high->mid->low->mid->high），
+   后备缓冲随档 1280x800 / 960x600 / 704x440；同机位三联截图
+   shots/lod-high.png / lod-mid.png / lod-low.png。
+   环境注: 同上。
+   判定: 过。
+
+■ 三、报价正确性
+6. 组合报价正确性（引 selftest E 组逐行 + 合计断言）
+   判据: 全部 3x2 座椅内饰组合 + 氛围灯按需行 + 强度分档行 + 联动刷新/解耦断言全过。
+   核验动作: selftest 复跑一次留档（_work/selftest-rerun-arm3.txt，纯 Node 无浏览器，
+   复跑而非引用在档回执），E 组 11 断言 + F 组装配面报价链断言逐行 PASS:
+     E1 default quote lines  (lines=2 total=4700)
+     E2 combo seat-a/trim-a  (total=4700)
+     E3 combo seat-a/trim-b  (total=6100)
+     E4 combo seat-b/trim-a  (total=7300)
+     E5 combo seat-b/trim-b  (total=8700)
+     E6 combo seat-c/trim-a  (total=10100)
+     E7 combo seat-c/trim-b  (total=11500)
+     E8 ambient row on-demand  (ambient=2600 total=7300)
+     E9 intensity step mapping  (steps=800/1400/2000/2600/3200/3800 ok=6/6)
+     E10 onChange fires and cache refreshes  (fired=1 first=seat-c)
+     E11 dispose decouples from config  (no refresh after dispose)
+     F2 variant->material->quote chain  (material linked, total=10100)
+     F3 ambient full-chain sync  (light=3.5999999999999996 total=12700)
+   TOTAL 43 PASS 43 FAIL 0（复跑 exit=0，与配置侧/装配侧在档回执 43/43 一致）
+   浏览器侧交叉印证: variant-b.png 合计 10100、ambient-on.png 合计 7300、
+   quote-panel.png（seat-c/trim-b）合计 11500，与 E6/E8/E7 逐位一致。
+   判定: 过（6 组合逐行全过 + 合计断言全过 + 页面显示与映射逐位一致）。
+7. 无头环境不可测项（诚实注记，不编造）
+   实机 GPU 帧率、真实网络首屏、真机触控手感：无头环境不可测，本回执不提供读数，
+   上线前如需实机口径须另立实测轮。
+
+[汇总]
+性能 2 项: 过 2 / 不过 0（含环境注免责口径）
+交互 3 项: 过 3 / 不过 0
+报价正确性 2 项: 过 1 / 不可测 1（诚实注记项非失败项）
+无阻断级发现；src/ 正式件零改动（本臂全程只读 src/，写面仅 shots/、records/、scripts/ 参数化副本、_work/）。

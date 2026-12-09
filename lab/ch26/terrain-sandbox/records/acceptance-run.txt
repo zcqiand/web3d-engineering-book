@@ -1,0 +1,115 @@
+ch026 terrain-sandbox 沙盘验收清单执行记录（实测臂执行，四类分组逐项）
+============================================================
+date: 2026-12-09
+环境注: headless Chrome 158（HeadlessChrome/158.0.0.0）+ SwiftShader 软件渲染
+（--enable-unsafe-swiftshader），视口 1280x800；本环境读数不代表实机 GPU 性能。
+harness: _work/_harness/grab.mjs + verify.mjs（puppeteer-core@23.11.1 + 系统 Chrome headless，
+junction 复用 ch24 harness 依赖；node 侧纯 Node 无浏览器直 import src 模块复算）
+page: dist/index.html（静态服务 @ 127.0.0.1:5346，构建产物 index.html sha256 前
+16=9bb2853f9d97ec17、bundle index-CkdHmMbN.js=9ef13345514941e8，与装配臂交付口径逐位一致，
+本臂零重建零工程改动）
+terrain-only 变体: _work/_harness/variant-dist/（dist 副本 patch treeDensity:1→0，恰 1 处替换，
+副本 bundle sha256 前 16=cabe6a6c809ffde9；工程 src/dist 零改动）@ 127.0.0.1:5347。
+注: treeDensity=0 仅清零植被族（targetCount=round(treeDensity×1000)=0）；岩石族目标数
+为固定 100（TerrainConfig 无岩石密度参数，设计面），故该变体画面=地形+岩石+路径，
+非零实例纯地形，如实注记。
+raw 凭据: _work/_harness/grab-results.json + verify-results.json（全部读数可溯源）；
+页面全程零脚本报错（唯一 noise=http 404 favicon.ico，浏览器默认请求非页面资源，
+两服务各 1 条，沿 ch25 同款注记）。
+
+[四类分组逐项]（每项=判据 + 实测读数或核验动作 + 过/不过）
+
+■ 一、地形生成
+1. 噪声场确定性（同 seed 重跑逐位一致）
+   判据: 同 DEFAULT_TERRAIN_CONFIG（seed=20261209）重跑 createHeightfield，地形网格
+   顶点高程逐位一致（实测臂自跑复算，非引用在档 selftest 回执）。
+   实测: 双跑 14641 顶点 x/y/z 逐位比对，mismatchAt=-1（全等）；probe 面=全部顶点
+   （verify-results.json terrain.sameSeedBitwiseIdentical=true）。
+   判定: 过。
+2. 网格顶点数=期望
+   判据: PlaneGeometry(120,120,120,120) → 顶点=121²=14641、三角面=index/3=28800。
+   实测: vertices=14641（期望 14641）、triangles=28800；顶点色属性 14641 在册。
+   判定: 过。
+3. 首屏读数（goto→HUD 出数）
+   判据: 导航起至「__ch26State 可取数 + HUD 三项出数」即首屏读数面成立。
+   实测: HUD 三项=实例数 1100 / Draw Call 数 4 / 帧率 32（hud-readout.png 在档）；
+   首屏 205ms（明细归四类·性能项 2）。
+   判定: 过。
+
+■ 二、散布分布
+1. 两族实例数与登记口径一致
+   判据: 植被族=千棵树档 1000、岩石族=百块石档 100（smoke F2/selftest C3 同一口径
+   的实测臂复跑）。
+   实测: trees=1000 rocks=100（浏览器侧 __ch26State 与 node 侧 createScatterField
+   双通道一致）；均为 InstancedMesh（isInstancedMesh 双 true）。
+   判定: 过。
+2. 散布规则违规数=0
+   判据: 模块自检计数=0，且实测臂独立复核（不复用 countViolations 判定面）：逐点
+   自算高程带/坡度（pointSlopeDeg 有限差分）/最小间距（植被 1.8、岩石 6）逐点断言。
+   实测: fieldViolations=0；countViolations trees=0 rocks=0；独立复核 trees=0
+   rocks=0 违规；同 seed 点位序列复跑逐位一致（rerunIdentical=true）。
+   判定: 过。
+3. 实例化后 Draw Call 计数（renderer.info.render.calls）
+   判据: 两族各 1 + 地形 1 + 路径 1 = 小常数读数；treeDensity=0 变体页应减 1
+   （植被族 0 实例不产生调用），交叉印证每族恰一个 InstancedMesh。
+   实测: 缺省页 drawCalls=4（=地形1+植被1+岩石1+路径1，背景色不计调用）；
+   变体页 drawCalls=3（trees=0 rocks=100）。环境注: 本读数为 headless+SwiftShader
+   环境的渲染调用计数，调用次数与 GPU 无关、两环境口径一致，帧率面另见四类。
+   判定: 过（小常数成立 + 变体减 1 交叉印证）。
+
+■ 三、路径可视化
+1. line 顶点数=waypoints 数
+   判据: DEFAULT_PATROL_WAYPOINTS=8 点 → 折线 Line 顶点数=8，XY 与 waypoints
+   逐点一致。
+   实测: lineVertices=8 waypoints=8，XY 逐点一致（xyMatchWaypoints=true）；
+   浏览器侧 pathPoints=8 同证。
+   判定: 过。
+2. 路径点贴地高程逐点复算一致
+   判据: 逐点 sample(x,z)+PATH_LIFT(0.8) 复算与线几何 Y 值一致（顶点缓冲为
+   Float32Array，复算值按 Math.fround 归位后比对——存储精度口径，非降判定）。
+   实测: 8/8 点逐位一致（groundingMismatchAt=-1；首轮 Float64 直比失配系精度
+   口径伪失配，harness 侧修正，工程零改动）。
+   判定: 过。
+3. 可视化在屏
+   判据: 路径折线在画面可见（实拍类自动化截图留档）+ HUD pathPoints 断言。
+   实测: shots/path-view.png（路径可视化视角，黄色折线在屏）+
+   shots/sandbox-full.png（缺省态全景，路径环山一圈可见）；pathPoints=8。
+   判定: 过。
+
+■ 四、性能
+1. 帧率（rAF 采样读数）
+   判据: 页面运行态 rAF 连续采样成立（headless 基线读数留档，不设实机阈值——
+   SwiftShader 软渲读数不得当实机性能结论）。
+   实测: 161 帧 / 5005ms，均值 32.2 fps（rAF 计数法，headless 无垂直同步锁；
+   HUD 1 秒滚动窗口稳态读数 28-34 区间）。
+   环境注: headless Chrome + SwiftShader，不代表实机 GPU 性能。
+   判定: 过（读数取得且采样窗零停帧零报错；实机性能不下结论）。
+2. 首屏 ms
+   判据: 导航起至「状态留痕出口可取数 + Draw Call>0（首帧已渲染）」。
+   实测: 205ms（goto 完成起算，轮询粒度 50ms，读数含静态资源加载）。
+   环境注: 本机静态服务、无网络开销口径；同上软渲环境注。
+   判定: 过。
+3. 无头环境不可测项（诚实注记，不编造）
+   实机 GPU 帧率、真实网络首屏、真机触控/拖拽手感：无头环境不可测，本回执不提供
+   读数，上线前如需实机口径须另立实测轮。
+
+[截图留档]（1280x800，shots/，四图字节唯一断言通过，sha256 全值见 grab-results.json）
+  terrain-only.png  1791477288c2c3b9…（treeDensity=0 变体，植被清零纯地形面）
+  sandbox-full.png  c68cdcd95c6c3b5a…（缺省态全沙盘：地形+散布+路径）
+  path-view.png     d9728462ed4e7673…（路径可视化视角，低角环视非缺省基态，判例⑦）
+  hud-readout.png   26dcea8a4bc11341…（HUD 三项读数面元素截图）
+  重拍注记: hud-readout.png 原件 194x123 元素截图印刷分辨率不足（书稿图 26-5 引用面），
+  已按 deviceScaleFactor=4 重拍同名覆盖——原件挪 _work/_harness/hud-readout-194px.png
+  留档（hash 26dcea8a4bc11341…），新图 776x492，hash 9a165fff09e4adf7…，
+  原因=印刷分辨率档；读数面不重测（读数已收口，仅重拍；重拍 raw 见
+  _work/_harness/reshoot-hud-results.json，其余三张 1280x800 零触碰）。
+  [勘误注记 2026-12-09] 重拍帧（hud-readout.png 现件）在屏帧率 31 系 HUD 1 秒窗口稳态波动；本回执验收读数 32 对应重拍前原捕获帧（hash 26dcea8a…），正文图 26-5 图注已加波动注记，稳态区间 28-34 不变。
+  同参重拍逐位复现实证：终跑哈希与首跑一致（确定性渲染），四图互异断言 unique=4/4。
+
+[汇总]
+地形生成 3 项: 过 3 / 不过 0
+散布分布 3 项: 过 3 / 不过 0
+路径可视化 3 项: 过 3 / 不过 0
+性能 2 项 + 不可测注记 1: 过 2 / 不可测 1（诚实注记项非失败项）
+无阻断级发现；src/、dist/、scripts/ 正式件零改动（本臂写面仅 shots/、records/、
+_work/_harness/，含 variant-dist 副本与 node_modules junction 过程件）。

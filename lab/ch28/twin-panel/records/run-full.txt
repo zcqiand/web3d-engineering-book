@@ -1,0 +1,55 @@
+twin-panel 全链运行回执（run-full）
+============================================================
+date: 2026-12-09
+环境注: headless Chrome 158（HeadlessChrome/158.0.0.0）+ SwiftShader 软件渲染
+（--enable-unsafe-swiftshader），视口 1280x800；本环境读数不代表实机 GPU 性能。
+harness: _work/_harness/grab.mjs（puppeteer-core + 系统 Chrome headless，制式沿 ch24/ch25 判例）
+page: dist/index.html（静态服务 @ 127.0.0.1:5352，vite 构建产物 584.24 kB / gzip 144.92 kB）
+raw 凭据: _work/_harness/grab-results.json（全部读数可溯源）
+页面脚本报错: 零（唯一 errors=favicon.ico 404，浏览器默认请求非页面资源）
+
+[全链走通实录：告警触发一次，模拟流 → 契约 → 分级着色 → 告警高亮 → 触发取景 → dispose 退出]
+
+1. 状态翻转 → 高亮生效
+   实测: 触发拍 HUD 账 mounted=5 released=0 tier=alarm（12 台快照中 5 台落
+   告警/严重告警档，与快照逐台对表一致；selftest H2 同断言）。
+   泛光档位联动: bloomStrength=1.2（alarm 顶档，E3/H3 同断言）。
+
+2. 告警高亮生效（第 21 章 shader-fx 组件原样挂载）
+   实测: 触发拍呈现面被组件材质接管，三色 uniform 落 alarm 档取值
+   （selftest D1/D2/D5/H5 断言在案）；GLSL 源码零新增（E1 机检 src 全树零命中）。
+
+3. 触发取景到位（第 7 章 camera-rig 组件一次调用）
+   实测: critical 档工位 st-04 触发（HUD「视角聚焦 -> st-04（critical 档触发）」），
+   镜头目标点 = [4.5, 0.9, -3]（= st-04 包围盒中心，G1/H4 断言距离 < 1e-6），
+   相机落位 [4.5, 1.9352, -1.6113]，取景距离 1.7321（组件按包围盒尺寸
+   与 fov 反算并含 1.25 留白系数的理论值 = 1.6/2/tan(30°)×1.25 ≈ 1.732，吻合）。
+   聚焦节流: 窗内后续触发合并（G4 断言），窗后再触发放行（G5）。
+
+4. dispose 退出
+   实测: __ch28Dispose() → { disposed: true, ledgerSize: 0 }——聚焦停听、
+   全场高亮卸载还原（显存归还）、后处理链销毁、停泵（H8/D9 同断言）。
+
+画面凭据: shots/focus-before.png（触发前全景）/ focus-after.png（触发瞬间：
+st-04 alarm 档红色高亮 + 镜头推近，HUD 双行读数在画）。
+图注口径: 软件实拍·自动化截图。
+
+[性能读数]（四件套制式：指标名 / 数值 / 单位 / 运行环境注）
+
+| 指标名       | 数值    | 单位 | 运行环境注                                        |
+| ------------ | ------- | ---- | ------------------------------------------------- |
+| 帧率均值     | 32.2    | fps  | headless Chrome 158 + SwiftShader 软渲，rAF 计数法 |
+| 帧耗时均值   | 31.07   | ms   | 同上                                              |
+| 帧耗时峰值   | 31.7    | ms   | 同上                                              |
+| 首屏可交互   | 317     | ms   | 本机静态服务、无网络开销口径；导航起至 HUD 出全场账 |
+| 首次聚焦就绪 | 1066    | ms   | 导航起至首台 critical 触发取景；时延含模拟流相位，非交互上限 |
+
+诚实注记: 以上全部读数在无头环境（SwiftShader 软件渲染）取得，不代表实机
+GPU 性能；headless rAF 无垂直同步锁，帧率均值不作流畅度结论。触发拍即时
+取数与 5 秒采样窗原始值见 _work/_harness/grab-results.json。
+
+[机器自测]
+selftest: node test/selftest.js → 53 passed, 0 failed, exit 0
+（A 组 schema 7 / B 组翻转确定性 7 / C 组枚举封闭 3 / D 组高亮接线 9 /
+  E 组 GLSL 机检与链序 5 / F 组触发解析 6 / G 组聚焦 director 8 / H 组全链装配 8）
+tsc --noEmit: 零错误；vite build: 成功（172ms 量级）。

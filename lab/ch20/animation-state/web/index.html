@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnimationMixer 状态机播放自测</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #1a1a24; color: #eee; }
+      #ui { position: fixed; top: 12px; left: 12px; z-index: 10; }
+      button { margin-right: 8px; padding: 6px 14px; cursor: pointer; }
+      #status { margin-top: 8px; font-size: 14px; color: #9cc; }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <button id="btn-idle">待机 idle</button>
+      <button id="btn-walk">行走 walk</button>
+      <div id="status"></div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
