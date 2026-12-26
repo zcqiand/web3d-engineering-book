@@ -23,8 +23,11 @@ Who it is for: engineers with front-end or programming fundamentals who want to 
 
 | Repository               | Description                                                                              |
 | :----------------------- | :--------------------------------------------------------------------------------------- |
-| web3d-engineering-book   | Main example repo: chapter-level runnable projects (lab/chNN/) and four real-world cases; each project runs independently |
-| asset-pipeline-scripts   | Asset pipeline scripts repo: QA red-line checks, glTF compression pipelines, batch processing and other scripts; standalone library, ready to plug into team CI |
+| w3d-asset-pipeline       | Companion case repo 1: asset pipeline and QA cases (check_alignment / compress-pipeline / asset-check / quality-gate / build-pipeline, bound to chapters 8/9/11/27/29), delivered as an independent frozen release (https://github.com/zcqiand/w3d-asset-pipeline) |
+| w3d-cabin-configurator   | Companion case repo 2: smart cabin configurator (chapter 25), Three.js + Fastify, delivered as an independent frozen release (https://github.com/zcqiand/w3d-cabin-configurator) |
+| w3d-terrain-generator    | Companion case repo 3: ecological terrain generator (chapter 26), delivered as an independent frozen release (https://github.com/zcqiand/w3d-terrain-generator) |
+| w3d-digital-twin         | Companion case repo 4: lightweight digital twin console (chapter 28), delivered as an independent frozen release (https://github.com/zcqiand/w3d-digital-twin) |
+| web3d-engineering-book   | Book project repo: chapter-level lab teaching projects (lab/chNN/), each project runs independently (https://github.com/zcqiand/web3d-engineering-book) |
 
 > Errata and feedback: https://github.com/zcqiand/web3d-engineering-book/issues
 
@@ -48,9 +51,9 @@ cd web3d-engineering-book
 npm install
 npm run dev
 
-# Asset pipeline scripts repo (optional, installed separately)
-git clone https://github.com/zcqiand/asset-pipeline-scripts.git
-cd asset-pipeline-scripts
+# Companion case repos (clone as needed; the same applies to each repo; w3d-asset-pipeline: https://github.com/zcqiand/w3d-asset-pipeline)
+git clone https://github.com/zcqiand/w3d-terrain-generator.git
+cd w3d-terrain-generator
 # Install per the repo README (npm and pip dependencies are independent of each other)
 ```
 
@@ -58,6 +61,6 @@ cd asset-pipeline-scripts
 
 ```
 src/
-├── 代码清单1-* … 代码清单29-*   # Chapters 1-29, 110 listing files in total (named 「代码清单N-M_ 描述.扩展名」, i.e. ListingN-M_description.ext)
+├── 代码清单1-* … 代码清单29-*   # Chapters 1-29, 113 listing files in total (named 「代码清单N-M_ 描述.扩展名」, i.e. ListingN-M_description.ext)
 └── extracted_code_manifest.json   # Index of all listings (title/lang/chapter_file/line/extracted_file/source)
 ```

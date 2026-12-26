@@ -23,8 +23,11 @@
 
 | リポジトリ名 | 説明 |
 | :--- | :--- |
-| web3d-engineering-book   | 主サンプルリポジトリ：全書の章レベル実行プロジェクト（lab/chNN/）と 4 つの実践ケース。各プロジェクトは独立して実行可能 |
-| asset-pipeline-scripts   | アセットパイプラインスクリプトリポジトリ：品質レッドライン検査、glTF 圧縮パイプライン、バッチ処理などのスクリプト。独立したライブラリで、チームの CI にそのまま組み込める |
+| w3d-asset-pipeline       | ケースリポジトリ 1：アセットパイプラインと品質検査のケース（check_alignment / compress-pipeline / asset-check / quality-gate / build-pipeline、第 8/9/11/27/29 章に紐づけ）、独立した凍結版として配布（https://github.com/zcqiand/w3d-asset-pipeline） |
+| w3d-cabin-configurator   | ケースリポジトリ 2：スマートキャビンコンフィギュレーター（第 25 章）、Three.js + Fastify、独立した凍結版として配布（https://github.com/zcqiand/w3d-cabin-configurator） |
+| w3d-terrain-generator    | ケースリポジトリ 3：生態地形ジェネレーター（第 26 章）、独立した凍結版として配布（https://github.com/zcqiand/w3d-terrain-generator） |
+| w3d-digital-twin         | ケースリポジトリ 4：軽量デジタルツインコンソール（第 28 章）、独立した凍結版として配布（https://github.com/zcqiand/w3d-digital-twin） |
+| web3d-engineering-book   | 随書プロジェクトリポジトリ：全書の章レベル lab 教学プロジェクト（lab/chNN/）、各プロジェクトは独立して実行可能（https://github.com/zcqiand/web3d-engineering-book） |
 
 > 正誤表とフィードバック：https://github.com/zcqiand/web3d-engineering-book/issues
 
@@ -48,9 +51,9 @@ cd web3d-engineering-book
 npm install
 npm run dev
 
-# アセットパイプラインスクリプトリポジトリ（任意、個別インストール）
-git clone https://github.com/zcqiand/asset-pipeline-scripts.git
-cd asset-pipeline-scripts
+# ケースリポジトリ（必要に応じてクローン、各リポジトリとも同様。w3d-asset-pipeline：https://github.com/zcqiand/w3d-asset-pipeline）
+git clone https://github.com/zcqiand/w3d-terrain-generator.git
+cd w3d-terrain-generator
 # リポジトリ内の README に従ってインストール（npm 側と pip 側の依存は互いに独立）
 ```
 
@@ -58,6 +61,6 @@ cd asset-pipeline-scripts
 
 ```
 src/
-├── 代码清单1-* … 代码清单29-*   # 第 1〜29 章、計 110 個のリストファイル（命名は「代码清单N-M_ 描述.扩展名」）
+├── 代码清单1-* … 代码清单29-*   # 第 1〜29 章、計 113 個のリストファイル（命名は「代码清单N-M_ 描述.扩展名」）
 └── extracted_code_manifest.json   # 全リストのインデックス（title/lang/chapter_file/line/extracted_file/source）
 ```

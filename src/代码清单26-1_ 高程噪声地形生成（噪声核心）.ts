@@ -1,39 +1,65 @@
-/** 整数格点哈希：确定性伪随机的噪声基石，同 seed 同格点同值（逐位可复现） */
-function hash2(ix: number, iz: number, seed: number): number {
-  let h = (Math.imul(ix, 374761393) + Math.imul(iz, 668265263) + Math.imul(seed, 2246822519)) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
+/** 整数三元组 → [0, 1)：32 位混合哈希（ Murmur3 finalizer 风格，跨平台逐位一致） */
+function latticeHash(ix: number, iy: number, seed: number): number {
+  let h = (ix | 0) ^ Math.imul(iy | 0, 0x27d4eb2d) ^ Math.imul(seed | 0, 0x165667b1);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
   h ^= h >>> 16;
   return (h >>> 0) / 4294967296;
 }
 
-// …（余略：平滑衰减曲线 fade）
-
-/** 单倍频值噪声：双线性插值四角格点哈希值，输出 [0,1] */
-function valueNoise(x: number, z: number, seed: number): number {
-  const ix = Math.floor(x);
-  const iz = Math.floor(z);
-  const fx = fade(x - ix);
-  const fz = fade(z - iz);
-  const v00 = hash2(ix, iz, seed);
-  const v10 = hash2(ix + 1, iz, seed);
-  const v01 = hash2(ix, iz + 1, seed);
-  const v11 = hash2(ix + 1, iz + 1, seed);
-  const a = v00 + (v10 - v00) * fx;
-  const b = v01 + (v11 - v01) * fx;
-  return a + (b - a) * fz;
+function smoothstep(t: number): number {
+  return t * t * (3 - 2 * t);
 }
 
-/** 多倍频叠加（分形噪声）：逐倍频频率翻倍、幅度减半，归一化回 [0,1] */
-export function fbm(x: number, z: number, config: TerrainConfig): number {
-  let sum = 0;
+export type Noise2D = (x: number, y: number) => number;
+
+/**
+ * 构造一个以 seed 为血缘的 value-noise 场。
+ * 返回 (x, y) => [0, 1)：位置纯函数——同 seed 同坐标必同值；
+ * 非整数坐标落在格点之间，由四角值 smoothstep 插出。
+ */
+export function makeNoise2D(seed: number): Noise2D {
+  return (x: number, y: number) => {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const fx = smoothstep(x - ix);
+    const fy = smoothstep(y - iy);
+
+    const v00 = latticeHash(ix, iy, seed);
+    const v10 = latticeHash(ix + 1, iy, seed);
+    const v01 = latticeHash(ix, iy + 1, seed);
+    const v11 = latticeHash(ix + 1, iy + 1, seed);
+
+    const top = v00 + (v10 - v00) * fx;
+    const bottom = v01 + (v11 - v01) * fx;
+    return top + (bottom - top) * fy;
+  };
+}
+
+/**
+ * fBm（分形布朗运动）：octaves 层 value-noise 叠加，
+ * 每层频率翻倍 / 振幅减半，按总振幅归一回 [0, 1]。
+ * offsetX/offsetY 由调用方从 seed 派生一次后传入——叠加本体是位置纯函数。
+ */
+export function fbm2D(
+  noise: Noise2D,
+  offsetX: number,
+  offsetY: number,
+  x: number,
+  y: number,
+  octaves: number,
+): number {
   let amplitude = 1;
-  let frequency = config.scale;
+  let frequency = 1;
   let total = 0;
-  for (let o = 0; o < config.octaves; o += 1) {
-    sum += valueNoise(x * frequency, z * frequency, config.seed + o * 1013) * amplitude;
-    total += amplitude;
+  let totalAmplitude = 0;
+  for (let o = 0; o < octaves; o++) {
+    total += noise(x * frequency + offsetX, y * frequency + offsetY) * amplitude;
+    totalAmplitude += amplitude;
     amplitude *= 0.5;
     frequency *= 2;
   }
-  return sum / total;
+  return total / totalAmplitude;
 }

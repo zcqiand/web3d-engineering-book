@@ -1,53 +1,39 @@
-/** 逐族散布：seed 驱动候选点位，过坡度/高程/间距三道筛，达标即收，收满即停 */
-export function scatterPoints(
-  heightfield: Heightfield,
-  rules: ScatterRules,
-  seed: number,
-): ScatterResult {
-  const rng = mulberry32(seed);
-  const half = worldHalfExtent(heightfield) - rules.margin;
-  const cell = rules.minSpacing;
-  const grid = new Map<string, ScatterPoint[]>();
-  const points: ScatterPoint[] = [];
-  let rejected = 0;
-  const maxAttempts = rules.targetCount * 200;
+export function scatterProps(seed: number, preset: Preset, heights: TerrainHeights): TerrainProp[] {
+  const { waterLevel, minSpacing, propTypes } = preset.params;
+  const rng = makeRng(seed);
 
-  for (let attempt = 0; attempt < maxAttempts && points.length < rules.targetCount; attempt += 1) {
-    const x = (rng() * 2 - 1) * half;
-    const z = (rng() * 2 - 1) * half;
-    const y = heightfield.sample(x, z);
-    // 高度带筛
-    if (y < rules.heightMin - 1e-9 || y > rules.heightMax + 1e-9) {
-      rejected += 1;
-      continue;
-    }
-    // 坡度筛
-    const slopeDeg = pointSlopeDeg(heightfield, x, z);
-    if (slopeDeg > rules.slopeMaxDeg + 1e-9) {
-      rejected += 1;
-      continue;
-    }
-    // 密度筛（最小间距，网格桶只查邻域 3×3 格）
-    const cx = Math.floor(x / cell);
-    const cz = Math.floor(z / cell);
-    let tooClose = false;
-    for (let gx = cx - 1; gx <= cx + 1 && !tooClose; gx += 1) {
-      for (let gz = cz - 1; gz <= cz + 1 && !tooClose; gz += 1) {
-        const bucket = grid.get(`${gx},${gz}`);
-        if (!bucket) continue;
-        for (const other of bucket) {
-          const dx = other.x - x;
-          const dz = other.z - z;
-          if (dx * dx + dz * dz < rules.minSpacing * rules.minSpacing) {
-            tooClose = true;
-            break;
-          }
+  const props: TerrainProp[] = [];
+  // 空间哈希：桶边长 = minSpacing，成对距离检查只走 3×3 邻桶（泊松间距 O(1) 判定）
+  const buckets = new Map<string, TerrainProp[]>();
+  const bucketKey = (x: number, y: number): string =>
+    `${Math.floor(x / minSpacing)},${Math.floor(y / minSpacing)}`;
+
+  const tooClose = (x: number, y: number): boolean => {
+    const bx = Math.floor(x / minSpacing);
+    const by = Math.floor(y / minSpacing);
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const cell = buckets.get(`${bx + dx},${by + dy}`);
+        if (!cell) continue;
+        for (const p of cell) {
+          if (Math.hypot(p.x - x, p.y - y) < minSpacing) return true;
         }
       }
     }
-    if (tooClose) {
-      rejected += 1;
-      continue;
-    }
+    return false;
+  };
 
-    // …（余略：达标点位落位（朝向/尺度扰动）、入网格桶、返回 { points, rejected }）
+  for (const propType of propTypes) {
+    const target = Math.round(propType.density * DENSITY_SCALE);
+    let placed = 0;
+    let attempts = target * ATTEMPTS_PER_POINT;
+    while (placed < target && attempts > 0) {
+      attempts--;
+      const x = rng();
+      const y = rng();
+      const height = sampleHeight(heights, x, y);
+      if (height <= waterLevel) continue; // 高程规则：水下无 prop
+      if (propType.kind === 'tree' && cellSlope(heights, x, y) > TREE_SLOPE_REJECT) continue;
+      if (tooClose(x, y)) continue;
+
+      // …（余略：达标点位入数组并入桶登记，收满 target 即停）

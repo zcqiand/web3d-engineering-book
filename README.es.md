@@ -23,8 +23,11 @@ Perfil del lector: ingenieros con base en frontend o programación que quieran e
 
 | Repositorio | Descripción |
 | :--- | :--- |
-| web3d-engineering-book   | Repositorio de ejemplo principal: proyectos ejecutables por capítulo (lab/chNN/) y cuatro casos prácticos; cada proyecto es ejecutable de forma independiente |
-| asset-pipeline-scripts   | Repositorio de scripts del pipeline de activos: comprobaciones de líneas rojas de calidad, pipelines de compresión glTF, procesamiento por lotes y otros scripts; biblioteca independiente, integrable directamente en el CI del equipo |
+| w3d-asset-pipeline       | Repositorio de casos 1: pipeline de activos y casos de control de calidad (check_alignment / compress-pipeline / asset-check / quality-gate / build-pipeline, vinculados a los capítulos 8/9/11/27/29), entregado como versión congelada independiente (https://github.com/zcqiand/w3d-asset-pipeline) |
+| w3d-cabin-configurator   | Repositorio de casos 2: configurador de cabina inteligente (capítulo 25), Three.js + Fastify, entregado como versión congelada independiente (https://github.com/zcqiand/w3d-cabin-configurator) |
+| w3d-terrain-generator    | Repositorio de casos 3: generador de terreno ecológico (capítulo 26), entregado como versión congelada independiente (https://github.com/zcqiand/w3d-terrain-generator) |
+| w3d-digital-twin         | Repositorio de casos 4: consola ligera de gemelo digital (capítulo 28), entregado como versión congelada independiente (https://github.com/zcqiand/w3d-digital-twin) |
+| web3d-engineering-book   | Repositorio de proyectos del libro: proyectos de laboratorio por capítulo (lab/chNN/), cada proyecto es ejecutable de forma independiente (https://github.com/zcqiand/web3d-engineering-book) |
 
 > Errata y comentarios: https://github.com/zcqiand/web3d-engineering-book/issues
 
@@ -48,9 +51,9 @@ cd web3d-engineering-book
 npm install
 npm run dev
 
-# Repositorio de scripts del pipeline de activos (opcional, instalación independiente)
-git clone https://github.com/zcqiand/asset-pipeline-scripts.git
-cd asset-pipeline-scripts
+# Repositorios de casos (clonar según necesidad; igual para cada repositorio; w3d-asset-pipeline: https://github.com/zcqiand/w3d-asset-pipeline)
+git clone https://github.com/zcqiand/w3d-terrain-generator.git
+cd w3d-terrain-generator
 # Instalar según el README del repositorio (las dependencias de npm y pip son independientes entre sí)
 ```
 
@@ -58,6 +61,6 @@ cd asset-pipeline-scripts
 
 ```
 src/
-├── 代码清单1-* … 代码清单29-*   # Capítulos 1-29, 110 archivos de listado en total (nombrados 「代码清单N-M_ 描述.扩展名」)
+├── 代码清单1-* … 代码清单29-*   # Capítulos 1-29, 113 archivos de listado en total (nombrados 「代码清单N-M_ 描述.扩展名」)
 └── extracted_code_manifest.json   # Índice de todos los listados (title/lang/chapter_file/line/extracted_file/source)
 ```

@@ -3,7 +3,7 @@
     "title": "代码清单1-2: package.json 依赖清单",
     "lang": "json",
     "chapter_file": "chapter-001.md",
-    "line": 66,
+    "line": 75,
     "extracted_file": "src\\代码清单1-2_ package.json 依赖清单.json",
     "source": "lab/ch01/scene-template/package.json"
   },
@@ -11,7 +11,7 @@
     "title": "代码清单1-3: 入口 index.html",
     "lang": "html",
     "chapter_file": "chapter-001.md",
-    "line": 105,
+    "line": 114,
     "extracted_file": "src\\代码清单1-3_ 入口 index.html.html",
     "source": "lab/ch01/scene-template/index.html"
   },
@@ -19,7 +19,7 @@
     "title": "代码清单1-4: vite.config.ts",
     "lang": "ts",
     "chapter_file": "chapter-001.md",
-    "line": 126,
+    "line": 135,
     "extracted_file": "src\\代码清单1-4_ vite.config.ts.ts",
     "source": "lab/ch01/scene-template/vite.config.ts"
   },
@@ -27,7 +27,7 @@
     "title": "代码清单1-5: src/params.ts 场景参数",
     "lang": "ts",
     "chapter_file": "chapter-001.md",
-    "line": 142,
+    "line": 151,
     "extracted_file": "src\\代码清单1-5_ src_params.ts 场景参数.ts",
     "source": "lab/ch01/scene-template/src/params.ts"
   },
@@ -35,7 +35,7 @@
     "title": "代码清单1-6: 最小可跑场景与热更新回路",
     "lang": "ts",
     "chapter_file": "chapter-001.md",
-    "line": 175,
+    "line": 184,
     "extracted_file": "src\\代码清单1-6_ 最小可跑场景与热更新回路.ts",
     "source": "lab/ch01/scene-template/src/main.ts"
   },
@@ -43,7 +43,7 @@
     "title": "代码清单2-2: package.json 依赖清单",
     "lang": "json",
     "chapter_file": "chapter-002.md",
-    "line": 81,
+    "line": 90,
     "extracted_file": "src\\代码清单2-2_ package.json 依赖清单.json",
     "source": "lab/ch02/first-mesh/package.json"
   },
@@ -51,7 +51,7 @@
     "title": "代码清单2-3: src/params.ts 三角面参数",
     "lang": "ts",
     "chapter_file": "chapter-002.md",
-    "line": 107,
+    "line": 116,
     "extracted_file": "src\\代码清单2-3_ src_params.ts 三角面参数.ts",
     "source": "lab/ch02/first-mesh/src/params.ts"
   },
@@ -59,7 +59,7 @@
     "title": "代码清单2-4: src/geometry.ts 手工三角面与两种绕序写法",
     "lang": "ts",
     "chapter_file": "chapter-002.md",
-    "line": 122,
+    "line": 131,
     "extracted_file": "src\\代码清单2-4_ src_geometry.ts 手工三角面与两种绕序写法.ts",
     "source": "lab/ch02/first-mesh/src/geometry.ts"
   },
@@ -67,7 +67,7 @@
     "title": "代码清单2-5: src/main.ts 场景装配与绕序翻转验证开关",
     "lang": "ts",
     "chapter_file": "chapter-002.md",
-    "line": 182,
+    "line": 191,
     "extracted_file": "src\\代码清单2-5_ src_main.ts 场景装配与绕序翻转验证开关.ts",
     "source": "lab/ch02/first-mesh/src/main.ts"
   },
@@ -75,7 +75,7 @@
     "title": "代码清单3-2: src/params.ts 档位类型与颜色参数",
     "lang": "ts",
     "chapter_file": "chapter-003.md",
-    "line": 81,
+    "line": 90,
     "extracted_file": "src\\代码清单3-2_ src_params.ts 档位类型与颜色参数.ts",
     "source": "lab/ch03/normal-lab/src/params.ts"
   },
@@ -83,7 +83,7 @@
     "title": "代码清单3-3: src/fault.ts 两种致黑原因可切换的故障件工厂",
     "lang": "ts",
     "chapter_file": "chapter-003.md",
-    "line": 102,
+    "line": 111,
     "extracted_file": "src\\代码清单3-3_ src_fault.ts 两种致黑原因可切换的故障件工厂.ts",
     "source": "lab/ch03/normal-lab/src/fault.ts"
   },
@@ -91,7 +91,7 @@
     "title": "代码清单3-4: src/diagnose.ts 黑面诊断决策树两步排查",
     "lang": "ts",
     "chapter_file": "chapter-003.md",
-    "line": 150,
+    "line": 159,
     "extracted_file": "src\\代码清单3-4_ src_diagnose.ts 黑面诊断决策树两步排查.ts",
     "source": "lab/ch03/normal-lab/src/diagnose.ts"
   },
@@ -99,7 +99,7 @@
     "title": "代码清单3-5: src/main.ts 三档开关、两态对照与修复按钮",
     "lang": "ts",
     "chapter_file": "chapter-003.md",
-    "line": 238,
+    "line": 247,
     "extracted_file": "src\\代码清单3-5_ src_main.ts 三档开关、两态对照与修复按钮.ts",
     "source": "lab/ch03/normal-lab/src/main.ts"
   },
@@ -107,7 +107,7 @@
     "title": "代码清单4-2: Blender 侧展开与热力图验证命令",
     "lang": "bash",
     "chapter_file": "chapter-004.md",
-    "line": 74,
+    "line": 83,
     "extracted_file": "src\\代码清单4-2_ Blender 侧展开与热力图验证命令.sh",
     "source": null
   },
@@ -115,7 +115,7 @@
     "title": "代码清单4-3: 色彩空间档位参数（src/params.ts）",
     "lang": "ts",
     "chapter_file": "chapter-004.md",
-    "line": 95,
+    "line": 104,
     "extracted_file": "src\\代码清单4-3_ 色彩空间档位参数（src_params.ts）.ts",
     "source": "lab/ch04/uv-map/src/params.ts"
   },
@@ -123,7 +123,7 @@
     "title": "代码清单4-4: 程序化贴图与色彩空间两档对照（src/main.ts）",
     "lang": "ts",
     "chapter_file": "chapter-004.md",
-    "line": 118,
+    "line": 127,
     "extracted_file": "src\\代码清单4-4_ 程序化贴图与色彩空间两档对照（src_main.ts）.ts",
     "source": "lab/ch04/uv-map/src/main.ts"
   },
@@ -131,7 +131,7 @@
     "title": "代码清单5-2: Blender 侧双材质 glb 导出命令",
     "lang": "bash",
     "chapter_file": "chapter-005.md",
-    "line": 68,
+    "line": 77,
     "extracted_file": "src\\代码清单5-2_ Blender 侧双材质 glb 导出命令.sh",
     "source": null
   },
@@ -139,7 +139,7 @@
     "title": "代码清单5-3: 粗糙度与 IBL 开关参数（src/params.ts）",
     "lang": "ts",
     "chapter_file": "chapter-005.md",
-    "line": 76,
+    "line": 85,
     "extracted_file": "src\\代码清单5-3_ 粗糙度与 IBL 开关参数（src_params.ts）.ts",
     "source": "lab/ch05/pbr-material/src/params.ts"
   },
@@ -147,7 +147,7 @@
     "title": "代码清单5-4: 双材质场景与 IBL 配光（src/main.ts）",
     "lang": "ts",
     "chapter_file": "chapter-005.md",
-    "line": 98,
+    "line": 107,
     "extracted_file": "src\\代码清单5-4_ 双材质场景与 IBL 配光（src_main.ts）.ts",
     "source": "lab/ch05/pbr-material/src/main.ts"
   },
@@ -155,7 +155,7 @@
     "title": "代码清单5-5: glTF 回环验证（src/roundtrip.ts）",
     "lang": "ts",
     "chapter_file": "chapter-005.md",
-    "line": 182,
+    "line": 191,
     "extracted_file": "src\\代码清单5-5_ glTF 回环验证（src_roundtrip.ts）.ts",
     "source": "lab/ch05/pbr-material/src/roundtrip.ts"
   },
@@ -163,7 +163,7 @@
     "title": "代码清单6-2: 开关门与 Pivot 两态参数（src/params.ts）",
     "lang": "ts",
     "chapter_file": "chapter-006.md",
-    "line": 95,
+    "line": 104,
     "extracted_file": "src\\代码清单6-2_ 开关门与 Pivot 两态参数（src_params.ts）.ts",
     "source": "lab/ch06/scene-graph/src/params.ts"
   },
@@ -171,7 +171,7 @@
     "title": "代码清单6-3: 三层门装与开合姿态（src/scene-graph.ts）",
     "lang": "ts",
     "chapter_file": "chapter-006.md",
-    "line": 115,
+    "line": 124,
     "extracted_file": "src\\代码清单6-3_ 三层门装与开合姿态（src_scene-graph.ts）.ts",
     "source": "lab/ch06/scene-graph/src/scene-graph.ts"
   },
@@ -179,7 +179,7 @@
     "title": "代码清单6-4: Pivot 两态几何（src/pivot-demo.ts）",
     "lang": "ts",
     "chapter_file": "chapter-006.md",
-    "line": 206,
+    "line": 215,
     "extracted_file": "src\\代码清单6-4_ Pivot 两态几何（src_pivot-demo.ts）.ts",
     "source": "lab/ch06/scene-graph/src/pivot-demo.ts"
   },
@@ -187,7 +187,7 @@
     "title": "代码清单6-5: 矩阵级联调试输出（src/matrix-debug.ts）",
     "lang": "ts",
     "chapter_file": "chapter-006.md",
-    "line": 244,
+    "line": 253,
     "extracted_file": "src\\代码清单6-5_ 矩阵级联调试输出（src_matrix-debug.ts）.ts",
     "source": "lab/ch06/scene-graph/src/matrix-debug.ts"
   },
@@ -195,7 +195,7 @@
     "title": "代码清单6-6: 场景装配与控制条（src/main.ts）",
     "lang": "ts",
     "chapter_file": "chapter-006.md",
-    "line": 301,
+    "line": 310,
     "extracted_file": "src\\代码清单6-6_ 场景装配与控制条（src_main.ts）.ts",
     "source": "lab/ch06/scene-graph/src/main.ts"
   },
@@ -203,7 +203,7 @@
     "title": "代码清单7-1: 可复用相机组件 CameraRig",
     "lang": "ts",
     "chapter_file": "chapter-007.md",
-    "line": 59,
+    "line": 68,
     "extracted_file": "src\\代码清单7-1_ 可复用相机组件 CameraRig.ts",
     "source": "lab/ch07/camera-rig/src/camera-rig.ts"
   },
@@ -211,7 +211,7 @@
     "title": "代码清单7-2: OrbitControls 手感参数面",
     "lang": "ts",
     "chapter_file": "chapter-007.md",
-    "line": 236,
+    "line": 245,
     "extracted_file": "src\\代码清单7-2_ OrbitControls 手感参数面.ts",
     "source": "lab/ch07/camera-rig/src/controls-setup.ts"
   },
@@ -219,7 +219,7 @@
     "title": "代码清单7-3: 演示场景与失当预设",
     "lang": "ts",
     "chapter_file": "chapter-007.md",
-    "line": 299,
+    "line": 308,
     "extracted_file": "src\\代码清单7-3_ 演示场景与失当预设.ts",
     "source": "lab/ch07/camera-rig/src/demo-scene.ts"
   },
@@ -227,7 +227,7 @@
     "title": "代码清单7-4: 渲染入口与控制条三控件",
     "lang": "ts",
     "chapter_file": "chapter-007.md",
-    "line": 397,
+    "line": 406,
     "extracted_file": "src\\代码清单7-4_ 渲染入口与控制条三控件.ts",
     "source": "lab/ch07/camera-rig/src/main.ts"
   },
@@ -235,7 +235,7 @@
     "title": "代码清单7-5: 演示参数文件",
     "lang": "ts",
     "chapter_file": "chapter-007.md",
-    "line": 480,
+    "line": 489,
     "extracted_file": "src\\代码清单7-5_ 演示参数文件.ts",
     "source": "lab/ch07/camera-rig/src/params.ts"
   },
@@ -243,7 +243,7 @@
     "title": "代码清单8-1: 两态资产的导出配置（脚本摘录）",
     "lang": "python",
     "chapter_file": "chapter-008.md",
-    "line": 67,
+    "line": 76,
     "extracted_file": "src\\代码清单8-1_ 两态资产的导出配置（脚本摘录）.py",
     "source": "lab/ch08/alignment/blender/build_alignment_assets.py"
   },
@@ -251,7 +251,7 @@
     "title": "代码清单8-2: 两态资产导出与无头核对命令",
     "lang": "bash",
     "chapter_file": "chapter-008.md",
-    "line": 108,
+    "line": 117,
     "extracted_file": "src\\代码清单8-2_ 两态资产导出与无头核对命令.sh",
     "source": null
   },
@@ -259,7 +259,7 @@
     "title": "代码清单8-3: 对齐三项断言辅助",
     "lang": "ts",
     "chapter_file": "chapter-008.md",
-    "line": 116,
+    "line": 125,
     "extracted_file": "src\\代码清单8-3_ 对齐三项断言辅助.ts",
     "source": "lab/ch08/alignment/src/alignment.ts"
   },
@@ -267,7 +267,7 @@
     "title": "代码清单8-4: 全链验证场景入口",
     "lang": "ts",
     "chapter_file": "chapter-008.md",
-    "line": 204,
+    "line": 213,
     "extracted_file": "src\\代码清单8-4_ 全链验证场景入口.ts",
     "source": "lab/ch08/alignment/src/main.ts"
   },
@@ -275,7 +275,7 @@
     "title": "代码清单8-5: 两态参数文件",
     "lang": "ts",
     "chapter_file": "chapter-008.md",
-    "line": 286,
+    "line": 295,
     "extracted_file": "src\\代码清单8-5_ 两态参数文件.ts",
     "source": "lab/ch08/alignment/src/params.ts"
   },
@@ -283,7 +283,7 @@
     "title": "代码清单9-1: 基准件生成与五态压缩命令",
     "lang": "bash",
     "chapter_file": "chapter-009.md",
-    "line": 73,
+    "line": 82,
     "extracted_file": "src\\代码清单9-1_ 基准件生成与五态压缩命令.sh",
     "source": null
   },
@@ -291,7 +291,7 @@
     "title": "代码清单9-2: gltf-transform CLI 命令对照（与流水线脚本等价）",
     "lang": "bash",
     "chapter_file": "chapter-009.md",
-    "line": 83,
+    "line": 92,
     "extracted_file": "src\\代码清单9-2_ gltf-transform CLI 命令对照（与流水线脚本等价）.sh",
     "source": null
   },
@@ -299,23 +299,23 @@
     "title": "代码清单9-3: 预优三步与脚本路压缩（摘录）",
     "lang": "js",
     "chapter_file": "chapter-009.md",
-    "line": 95,
+    "line": 104,
     "extracted_file": "src\\代码清单9-3_ 预优三步与脚本路压缩（摘录）.js",
-    "source": "asset-pipeline-scripts/compress-pipeline/compress.mjs"
+    "source": "code/w3d-asset-pipeline/compress-pipeline/compress.mjs"
   },
   {
     "title": "代码清单9-4: 压缩流水线五态主流程（摘录）",
     "lang": "js",
     "chapter_file": "chapter-009.md",
-    "line": 112,
+    "line": 121,
     "extracted_file": "src\\代码清单9-4_ 压缩流水线五态主流程（摘录）.js",
-    "source": "asset-pipeline-scripts/compress-pipeline/compress.mjs"
+    "source": "code/w3d-asset-pipeline/compress-pipeline/compress.mjs"
   },
   {
     "title": "代码清单9-5: 解码链配置",
     "lang": "ts",
     "chapter_file": "chapter-009.md",
-    "line": 171,
+    "line": 180,
     "extracted_file": "src\\代码清单9-5_ 解码链配置.ts",
     "source": "lab/ch09/compress-lab/src/loader-setup.ts"
   },
@@ -323,7 +323,7 @@
     "title": "代码清单9-6: 两段计时的读数口径（摘录）",
     "lang": "ts",
     "chapter_file": "chapter-009.md",
-    "line": 204,
+    "line": 213,
     "extracted_file": "src\\代码清单9-6_ 两段计时的读数口径（摘录）.ts",
     "source": "lab/ch09/compress-lab/src/main.ts"
   },
@@ -331,7 +331,7 @@
     "title": "代码清单9-7: 五态变体参数文件",
     "lang": "ts",
     "chapter_file": "chapter-009.md",
-    "line": 222,
+    "line": 231,
     "extracted_file": "src\\代码清单9-7_ 五态变体参数文件.ts",
     "source": "lab/ch09/compress-lab/src/params.ts"
   },
@@ -339,7 +339,7 @@
     "title": "代码清单10-1: 往返演练复现命令",
     "lang": "bash",
     "chapter_file": "chapter-010.md",
-    "line": 68,
+    "line": 77,
     "extracted_file": "src\\代码清单10-1_ 往返演练复现命令.sh",
     "source": null
   },
@@ -347,7 +347,7 @@
     "title": "代码清单10-2: 最小跨软件往返一致性检查脚本",
     "lang": "python",
     "chapter_file": "chapter-010.md",
-    "line": 73,
+    "line": 82,
     "extracted_file": "src\\代码清单10-2_ 最小跨软件往返一致性检查脚本.py",
     "source": "lab/ch10/usd-roundtrip/usd_roundtrip_check.py"
   },
@@ -355,23 +355,23 @@
     "title": "代码清单11-1: 红线阈值配置段（摘录）",
     "lang": "python",
     "chapter_file": "chapter-011.md",
-    "line": 56,
+    "line": 63,
     "extracted_file": "src\\代码清单11-1_ 红线阈值配置段（摘录）.py",
-    "source": "asset-check/asset_check.py"
+    "source": "code/w3d-asset-pipeline/asset-check/asset_check.py"
   },
   {
     "title": "代码清单11-2: 单件资产逐项核验与判级汇总（摘录）",
     "lang": "python",
     "chapter_file": "chapter-011.md",
-    "line": 71,
+    "line": 78,
     "extracted_file": "src\\代码清单11-2_ 单件资产逐项核验与判级汇总（摘录）.py",
-    "source": "asset-check/asset_check.py"
+    "source": "code/w3d-asset-pipeline/asset-check/asset_check.py"
   },
   {
     "title": "代码清单11-3: 三档样本生成与全量检查复现命令",
     "lang": "bash",
     "chapter_file": "chapter-011.md",
-    "line": 113,
+    "line": 120,
     "extracted_file": "src\\代码清单11-3_ 三档样本生成与全量检查复现命令.sh",
     "source": null
   },
@@ -379,7 +379,7 @@
     "title": "代码清单12-1: 故障现场资产产出器的注入主流程（摘录）",
     "lang": "python",
     "chapter_file": "chapter-012.md",
-    "line": 21,
+    "line": 30,
     "extracted_file": "src\\代码清单12-1_ 故障现场资产产出器的注入主流程（摘录）.py",
     "source": "lab/ch12/scene-lab/blender/build_fault_assets.py"
   },
@@ -387,7 +387,7 @@
     "title": "代码清单12-2: 倒扣修复脚本主函数（全貌）",
     "lang": "python",
     "chapter_file": "chapter-012.md",
-    "line": 62,
+    "line": 71,
     "extracted_file": "src\\代码清单12-2_ 倒扣修复脚本主函数（全貌）.py",
     "source": "lab/ch12/scene-lab/blender/fix-flip.py"
   },
@@ -395,7 +395,7 @@
     "title": "代码清单12-3: 发黑修复脚本主函数（全貌）",
     "lang": "python",
     "chapter_file": "chapter-012.md",
-    "line": 108,
+    "line": 117,
     "extracted_file": "src\\代码清单12-3_ 发黑修复脚本主函数（全貌）.py",
     "source": "lab/ch12/scene-lab/blender/fix-dark.py"
   },
@@ -403,7 +403,7 @@
     "title": "代码清单12-4: 材质丢失修复脚本主函数（全貌）",
     "lang": "python",
     "chapter_file": "chapter-012.md",
-    "line": 157,
+    "line": 166,
     "extracted_file": "src\\代码清单12-4_ 材质丢失修复脚本主函数（全貌）.py",
     "source": "lab/ch12/scene-lab/blender/fix-material.py"
   },
@@ -411,7 +411,7 @@
     "title": "代码清单12-5: 缩放异常修复脚本主函数（全貌）",
     "lang": "python",
     "chapter_file": "chapter-012.md",
-    "line": 208,
+    "line": 217,
     "extracted_file": "src\\代码清单12-5_ 缩放异常修复脚本主函数（全貌）.py",
     "source": "lab/ch12/scene-lab/blender/fix-scale.py"
   },
@@ -419,7 +419,7 @@
     "title": "代码清单12-6: 故障现场生成与全量检查复现命令",
     "lang": "bash",
     "chapter_file": "chapter-012.md",
-    "line": 241,
+    "line": 250,
     "extracted_file": "src\\代码清单12-6_ 故障现场生成与全量检查复现命令.sh",
     "source": null
   },
@@ -427,7 +427,7 @@
     "title": "代码清单13-1: 批量导出脚本主流程（摘录）",
     "lang": "python",
     "chapter_file": "chapter-013.md",
-    "line": 79,
+    "line": 88,
     "extracted_file": "src\\代码清单13-1_ 批量导出脚本主流程（摘录）.py",
     "source": "lab/ch13/param-family/blender/export_variants.py"
   },
@@ -435,7 +435,7 @@
     "title": "代码清单13-2: 构件族搭建与批量导出复现命令",
     "lang": "bash",
     "chapter_file": "chapter-013.md",
-    "line": 121,
+    "line": 130,
     "extracted_file": "src\\代码清单13-2_ 构件族搭建与批量导出复现命令.sh",
     "source": null
   },
@@ -443,7 +443,7 @@
     "title": "代码清单14-1: 支架孔位特征生成函数（摘录）",
     "lang": "python",
     "chapter_file": "chapter-014.md",
-    "line": 17,
+    "line": 26,
     "extracted_file": "src\\代码清单14-1_ 支架孔位特征生成函数（摘录）.py",
     "source": "lab/ch14/cadquery-parts/cadquery/build_bracket.py"
   },
@@ -451,7 +451,7 @@
     "title": "代码清单14-2: 结构件生成、导出与本地预览复现命令",
     "lang": "bash",
     "chapter_file": "chapter-014.md",
-    "line": 91,
+    "line": 100,
     "extracted_file": "src\\代码清单14-2_ 结构件生成、导出与本地预览复现命令.sh",
     "source": null
   },
@@ -459,7 +459,7 @@
     "title": "代码清单15-1: 产物转 .glb、压缩接入与本地预览命令",
     "lang": "bash",
     "chapter_file": "chapter-015.md",
-    "line": 75,
+    "line": 84,
     "extracted_file": "src\\代码清单15-1_ 产物转 .glb、压缩接入与本地预览命令.sh",
     "source": null
   },
@@ -467,7 +467,7 @@
     "title": "代码清单16-1: AI 精修链诊断、重拓扑、烘焙与过检复现命令",
     "lang": "bash",
     "chapter_file": "chapter-016.md",
-    "line": 101,
+    "line": 110,
     "extracted_file": "src\\代码清单16-1_ AI 精修链诊断、重拓扑、烘焙与过检复现命令.sh",
     "source": null
   },
@@ -475,7 +475,7 @@
     "title": "代码清单17-1: 照片重建 3DGS 全链命令（版本以随书 version-lock 为准）",
     "lang": "bash",
     "chapter_file": "chapter-017.md",
-    "line": 55,
+    "line": 64,
     "extracted_file": "src\\代码清单17-1_ 照片重建 3DGS 全链命令（版本以随书 version-lock 为准）.sh",
     "source": null
   },
@@ -483,7 +483,7 @@
     "title": "代码清单18-1: 贴图补全与绑定预览工程复现命令",
     "lang": "bash",
     "chapter_file": "chapter-018.md",
-    "line": 96,
+    "line": 105,
     "extracted_file": "src\\代码清单18-1_ 贴图补全与绑定预览工程复现命令.sh",
     "source": null
   },
@@ -491,7 +491,7 @@
     "title": "代码清单19-1: 结构化上下文骨架（需求描述与核心三段，摘录）",
     "lang": "markdown",
     "chapter_file": "chapter-019.md",
-    "line": 19,
+    "line": 28,
     "extracted_file": "src\\代码清单19-1_ 结构化上下文骨架（需求描述与核心三段，摘录）.md",
     "source": "lab/ch19/llm-workflow/prompts/structured-context.md"
   },
@@ -499,7 +499,7 @@
     "title": "代码清单19-2: 批处理核验主流程（判级汇总与报告输出，摘录）",
     "lang": "python",
     "chapter_file": "chapter-019.md",
-    "line": 102,
+    "line": 111,
     "extracted_file": "src\\代码清单19-2_ 批处理核验主流程（判级汇总与报告输出，摘录）.py",
     "source": "lab/ch19/llm-workflow/batch/asset_batch_check.py"
   },
@@ -507,7 +507,7 @@
     "title": "代码清单19-3: 批处理脚本实跑命令",
     "lang": "bash",
     "chapter_file": "chapter-019.md",
-    "line": 150,
+    "line": 159,
     "extracted_file": "src\\代码清单19-3_ 批处理脚本实跑命令.sh",
     "source": null
   },
@@ -515,7 +515,7 @@
     "title": "代码清单20-1: glTF 动画导出选项配置（ACTIONS 模式导出，摘录）",
     "lang": "python",
     "chapter_file": "chapter-020.md",
-    "line": 38,
+    "line": 47,
     "extracted_file": "src\\代码清单20-1_ glTF 动画导出选项配置（ACTIONS 模式导出，摘录）.py",
     "source": "lab/ch20/animation-state/blender/make_clips.py"
   },
@@ -523,7 +523,7 @@
     "title": "代码清单20-2: 导出 glb 读回验证（二进制直读与基线对账，摘录）",
     "lang": "python",
     "chapter_file": "chapter-020.md",
-    "line": 77,
+    "line": 86,
     "extracted_file": "src\\代码清单20-2_ 导出 glb 读回验证（二进制直读与基线对账，摘录）.py",
     "source": "lab/ch20/animation-state/blender/verify_export.py"
   },
@@ -531,7 +531,7 @@
     "title": "代码清单20-3: AnimationMixer 状态机组件核心段（状态注册、过渡混合与切换触发，摘录）",
     "lang": "ts",
     "chapter_file": "chapter-020.md",
-    "line": 146,
+    "line": 155,
     "extracted_file": "src\\代码清单20-3_ AnimationMixer 状态机组件核心段（状态注册、过渡混合与切换触发，摘录）.ts",
     "source": "lab/ch20/animation-state/web/src/state-machine.ts"
   },
@@ -539,7 +539,7 @@
     "title": "代码清单20-4: 真实 glTF 资产接入与状态切换（加载、注册与切换触发，摘录）",
     "lang": "ts",
     "chapter_file": "chapter-020.md",
-    "line": 272,
+    "line": 281,
     "extracted_file": "src\\代码清单20-4_ 真实 glTF 资产接入与状态切换（加载、注册与切换触发，摘录）.ts",
     "source": "lab/ch20/animation-state/web/src/main-real.ts"
   },
@@ -547,7 +547,7 @@
     "title": "代码清单21-1: 边缘高亮扫描着色器源码（uniform 声明组、顶点段与片元段，摘录）",
     "lang": "ts",
     "chapter_file": "chapter-021.md",
-    "line": 33,
+    "line": 42,
     "extracted_file": "src\\代码清单21-1_ 边缘高亮扫描着色器源码（uniform 声明组、顶点段与片元段，摘录）.ts",
     "source": "lab/ch21/shader-fx/web/src/shaders.ts"
   },
@@ -555,7 +555,7 @@
     "title": "代码清单21-2: attachScanFx 扫描特效接线段（ShaderMaterial 挂载与帧驱动句柄，摘录）",
     "lang": "ts",
     "chapter_file": "chapter-021.md",
-    "line": 97,
+    "line": 106,
     "extracted_file": "src\\代码清单21-2_ attachScanFx 扫描特效接线段（ShaderMaterial 挂载与帧驱动句柄，摘录）.ts",
     "source": "lab/ch21/shader-fx/web/src/scan-fx.ts"
   },
@@ -563,7 +563,7 @@
     "title": "代码清单21-3: 后处理链 pass 链序组装（RenderPass→UnrealBloomPass→OutputPass，摘录）",
     "lang": "ts",
     "chapter_file": "chapter-021.md",
-    "line": 190,
+    "line": 199,
     "extracted_file": "src\\代码清单21-3_ 后处理链 pass 链序组装（RenderPass→UnrealBloomPass→OutputPass，摘录）.ts",
     "source": "lab/ch21/shader-fx/web/src/composer.ts"
   },
@@ -571,7 +571,7 @@
     "title": "代码清单22-1: WebGPU 能力检测（navigator.gpu 存在性与 requestAdapter 失败路径归档）",
     "lang": "ts",
     "chapter_file": "chapter-022.md",
-    "line": 41,
+    "line": 50,
     "extracted_file": "src\\代码清单22-1_ WebGPU 能力检测（navigator.gpu 存在性与 requestAdapter 失败路径归档）.ts",
     "source": "lab/ch22/webgpu-dual/web/src/gpu-detect.ts"
   },
@@ -579,7 +579,7 @@
     "title": "代码清单22-2: 全书通用回退开关模板（外接形态，能力检测与双轨选择内聚）",
     "lang": "ts",
     "chapter_file": "chapter-022.md",
-    "line": 112,
+    "line": 121,
     "extracted_file": "src\\代码清单22-2_ 全书通用回退开关模板（外接形态，能力检测与双轨选择内聚）.ts",
     "source": "lab/ch22/webgpu-dual/web/src/fallback-switch.ts"
   },
@@ -587,7 +587,7 @@
     "title": "代码清单22-3: 双轨切换器（选轨与建轨，WebGPURenderer 与 WebGLRenderer 成对）",
     "lang": "ts",
     "chapter_file": "chapter-022.md",
-    "line": 172,
+    "line": 181,
     "extracted_file": "src\\代码清单22-3_ 双轨切换器（选轨与建轨，WebGPURenderer 与 WebGLRenderer 成对）.ts",
     "source": "lab/ch22/webgpu-dual/web/src/dual-track.ts"
   },
@@ -595,7 +595,7 @@
     "title": "代码清单22-4: 最小 WGSL 示例（wgslFn 装配着色器源码并挂接材质，实验性）",
     "lang": "ts",
     "chapter_file": "chapter-022.md",
-    "line": 259,
+    "line": 268,
     "extracted_file": "src\\代码清单22-4_ 最小 WGSL 示例（wgslFn 装配着色器源码并挂接材质，实验性）.ts",
     "source": "lab/ch22/webgpu-dual/web/src/wgsl-demo.ts"
   },
@@ -603,7 +603,7 @@
     "title": "代码清单23-1: 千级重复物件基线场景（共享舞台与千份独立 Mesh）",
     "lang": "ts",
     "chapter_file": "chapter-023.md",
-    "line": 64,
+    "line": 73,
     "extracted_file": "src\\代码清单23-1_ 千级重复物件基线场景（共享舞台与千份独立 Mesh）.ts",
     "source": "lab/ch23/instancing/web/src/baseline-scene.ts"
   },
@@ -611,7 +611,7 @@
     "title": "代码清单23-2: 性能测量取数（Draw Call 计数与帧率窗采样）",
     "lang": "ts",
     "chapter_file": "chapter-023.md",
-    "line": 156,
+    "line": 165,
     "extracted_file": "src\\代码清单23-2_ 性能测量取数（Draw Call 计数与帧率窗采样）.ts",
     "source": "lab/ch23/instancing/web/src/perf-meter.ts"
   },
@@ -619,7 +619,7 @@
     "title": "代码清单23-3: InstancedMesh 改造组件（可复用实例化入口）",
     "lang": "ts",
     "chapter_file": "chapter-023.md",
-    "line": 219,
+    "line": 228,
     "extracted_file": "src\\代码清单23-3_ InstancedMesh 改造组件（可复用实例化入口）.ts",
     "source": "lab/ch23/instancing/web/src/instanced-forest.ts"
   },
@@ -627,7 +627,7 @@
     "title": "代码清单23-4: 合批对照（BatchedMesh 批次组装）",
     "lang": "ts",
     "chapter_file": "chapter-023.md",
-    "line": 264,
+    "line": 273,
     "extracted_file": "src\\代码清单23-4_ 合批对照（BatchedMesh 批次组装）.ts",
     "source": "lab/ch23/instancing/web/src/batched-merge.ts"
   },
@@ -635,7 +635,7 @@
     "title": "代码清单24-1: LOD 三级切换控制器（距离阈值+滞回防抖）",
     "lang": "ts",
     "chapter_file": "chapter-024.md",
-    "line": 108,
+    "line": 117,
     "extracted_file": "src\\代码清单24-1_ LOD 三级切换控制器（距离阈值+滞回防抖）.ts",
     "source": "lab/ch24/lod-budget/web/src/lod-controller.ts"
   },
@@ -643,7 +643,7 @@
     "title": "代码清单24-2: 异步加载器（按需拉取+等待期过渡呈现）",
     "lang": "ts",
     "chapter_file": "chapter-024.md",
-    "line": 230,
+    "line": 239,
     "extracted_file": "src\\代码清单24-2_ 异步加载器（按需拉取+等待期过渡呈现）.ts",
     "source": "lab/ch24/lod-budget/web/src/async-loader.ts"
   },
@@ -651,7 +651,7 @@
     "title": "代码清单24-3: dispose 释放管理器（资产卸载钩子）",
     "lang": "ts",
     "chapter_file": "chapter-024.md",
-    "line": 351,
+    "line": 360,
     "extracted_file": "src\\代码清单24-3_ dispose 释放管理器（资产卸载钩子）.ts",
     "source": "lab/ch24/lod-budget/web/src/dispose-manager.ts"
   },
@@ -659,207 +659,231 @@
     "title": "代码清单24-4: 显存预算表生成脚本（估算公式内嵌）",
     "lang": "js",
     "chapter_file": "chapter-024.md",
-    "line": 448,
+    "line": 457,
     "extracted_file": "src\\代码清单24-4_ 显存预算表生成脚本（估算公式内嵌）.js",
     "source": "lab/ch24/lod-budget/scripts/budget-script.mjs"
   },
   {
-    "title": "代码清单25-1: 变体切换管理器",
+    "title": "代码清单25-1: 配置状态机与冲突守卫",
     "lang": "ts",
     "chapter_file": "chapter-025.md",
-    "line": 57,
-    "extracted_file": "src\\代码清单25-1_ 变体切换管理器.ts",
-    "source": "lab/ch25/configurator/src/config/variant-manager.ts"
+    "line": 58,
+    "extracted_file": "src\\代码清单25-1_ 配置状态机与冲突守卫.ts",
+    "source": "code/w3d-cabin-configurator/frontend/src/config/store.ts"
   },
   {
-    "title": "代码清单25-2: 报价数据流映射",
+    "title": "代码清单25-2: 服务端计价引擎",
     "lang": "ts",
     "chapter_file": "chapter-025.md",
-    "line": 180,
-    "extracted_file": "src\\代码清单25-2_ 报价数据流映射.ts",
-    "source": "lab/ch25/configurator/src/quote/quote-mapper.ts"
+    "line": 136,
+    "extracted_file": "src\\代码清单25-2_ 服务端计价引擎.ts",
+    "source": "code/w3d-cabin-configurator/backend/src/pricing/engine.ts"
   },
   {
-    "title": "代码清单25-3: 氛围灯材质联动",
+    "title": "代码清单25-3: 氛围灯条换配与换色（舱室装配摘录）",
     "lang": "ts",
     "chapter_file": "chapter-025.md",
-    "line": 320,
-    "extracted_file": "src\\代码清单25-3_ 氛围灯材质联动.ts",
-    "source": "lab/ch25/configurator/src/light/ambient-linkage.ts"
+    "line": 220,
+    "extracted_file": "src\\代码清单25-3_ 氛围灯条换配与换色（舱室装配摘录）.ts",
+    "source": "code/w3d-cabin-configurator/frontend/src/scene/cabin.ts"
+  },
+  {
+    "title": "代码清单25-4: 报价正确性断言（摘录）",
+    "lang": "ts",
+    "chapter_file": "chapter-025.md",
+    "line": 277,
+    "extracted_file": "src\\代码清单25-4_ 报价正确性断言（摘录）.ts",
+    "source": "code/w3d-cabin-configurator/backend/test/pricing.test.ts"
   },
   {
     "title": "代码清单26-1: 高程噪声地形生成（噪声核心）",
     "lang": "ts",
     "chapter_file": "chapter-026.md",
-    "line": 30,
+    "line": 40,
     "extracted_file": "src\\代码清单26-1_ 高程噪声地形生成（噪声核心）.ts",
-    "source": "lab/ch26/terrain-sandbox/src/terrain/heightfield.ts"
+    "source": "code/w3d-terrain-generator/backend/src/generate/noise.ts"
   },
   {
-    "title": "代码清单26-2: 高程场工厂与网格位移",
+    "title": "代码清单26-2: 高度场生成与高程取样（后端内核）",
     "lang": "ts",
     "chapter_file": "chapter-026.md",
-    "line": 74,
-    "extracted_file": "src\\代码清单26-2_ 高程场工厂与网格位移.ts",
-    "source": "lab/ch26/terrain-sandbox/src/terrain/heightfield.ts"
+    "line": 110,
+    "extracted_file": "src\\代码清单26-2_ 高度场生成与高程取样（后端内核）.ts",
+    "source": "code/w3d-terrain-generator/backend/src/generate/terrain.ts"
   },
   {
     "title": "代码清单26-3: 散布规则实现（三道筛）",
     "lang": "ts",
     "chapter_file": "chapter-026.md",
-    "line": 118,
+    "line": 165,
     "extracted_file": "src\\代码清单26-3_ 散布规则实现（三道筛）.ts",
-    "source": "lab/ch26/terrain-sandbox/src/scatter/scatter-rules.ts"
+    "source": "code/w3d-terrain-generator/backend/src/generate/props.ts"
   },
   {
-    "title": "代码清单26-4: 违规自检计数",
+    "title": "代码清单26-4: 坡度代理与峭壁禁生阈值",
     "lang": "ts",
     "chapter_file": "chapter-026.md",
-    "line": 176,
-    "extracted_file": "src\\代码清单26-4_ 违规自检计数.ts",
-    "source": "lab/ch26/terrain-sandbox/src/scatter/scatter-rules.ts"
+    "line": 209,
+    "extracted_file": "src\\代码清单26-4_ 坡度代理与峭壁禁生阈值.ts",
+    "source": "code/w3d-terrain-generator/backend/src/generate/props.ts"
   },
   {
-    "title": "代码清单26-5: InstancedMesh 接入（复用件，第 23 章组件原样摘录）",
+    "title": "代码清单26-5: props 按 kind 分组建 InstancedMesh（合批骨架）",
     "lang": "ts",
     "chapter_file": "chapter-026.md",
-    "line": 226,
-    "extracted_file": "src\\代码清单26-5_ InstancedMesh 接入（复用件，第 23 章组件原样摘录）.ts",
-    "source": "lab/ch23/instancing/web/src/instanced-forest.ts"
+    "line": 267,
+    "extracted_file": "src\\代码清单26-5_ props 按 kind 分组建 InstancedMesh（合批骨架）.ts",
+    "source": "code/w3d-terrain-generator/frontend/src/scene/terrainScene.ts"
   },
   {
-    "title": "代码清单26-6: 散布点位接入差异（按散布点位批量 setMatrixAt）",
+    "title": "代码清单26-6: 实例矩阵与实例色写入（贴地落位+循环取色）",
     "lang": "ts",
     "chapter_file": "chapter-026.md",
-    "line": 250,
-    "extracted_file": "src\\代码清单26-6_ 散布点位接入差异（按散布点位批量 setMatrixAt）.ts",
-    "source": "lab/ch26/terrain-sandbox/src/scatter/instanced-scatter.ts"
+    "line": 304,
+    "extracted_file": "src\\代码清单26-6_ 实例矩阵与实例色写入（贴地落位+循环取色）.ts",
+    "source": "code/w3d-terrain-generator/frontend/src/scene/terrainScene.ts"
   },
   {
-    "title": "代码清单26-7: 巡检路径生成与可视化",
+    "title": "代码清单26-7: 巡检路径生成（贪心闭环选点）",
     "lang": "ts",
     "chapter_file": "chapter-026.md",
-    "line": 287,
-    "extracted_file": "src\\代码清单26-7_ 巡检路径生成与可视化.ts",
-    "source": "lab/ch26/terrain-sandbox/src/path/patrol-path.ts"
+    "line": 338,
+    "extracted_file": "src\\代码清单26-7_ 巡检路径生成（贪心闭环选点）.ts",
+    "source": "code/w3d-terrain-generator/backend/src/generate/path.ts"
+  },
+  {
+    "title": "代码清单26-8: 确定性硬契约断言（后端生成内核测试摘录）",
+    "lang": "ts",
+    "chapter_file": "chapter-026.md",
+    "line": 449,
+    "extracted_file": "src\\代码清单26-8_ 确定性硬契约断言（后端生成内核测试摘录）.ts",
+    "source": "code/w3d-terrain-generator/backend/test/generate.test.ts"
   },
   {
     "title": "代码清单27-1: 规则引擎的配置化检查项",
     "lang": "json",
     "chapter_file": "chapter-027.md",
-    "line": 36,
+    "line": 45,
     "extracted_file": "src\\代码清单27-1_ 规则引擎的配置化检查项.json",
-    "source": "asset-pipeline-scripts/quality-gate/config/checks.json"
+    "source": "code/w3d-asset-pipeline/quality-gate/config/checks.json"
   },
   {
     "title": "代码清单27-2: 引擎开关与报告格式声明",
     "lang": "json",
     "chapter_file": "chapter-027.md",
-    "line": 68,
+    "line": 77,
     "extracted_file": "src\\代码清单27-2_ 引擎开关与报告格式声明.json",
-    "source": "asset-pipeline-scripts/quality-gate/config/checks.json"
+    "source": "code/w3d-asset-pipeline/quality-gate/config/checks.json"
   },
   {
     "title": "代码清单27-3: 配置加载与红线判定封装",
     "lang": "python",
     "chapter_file": "chapter-027.md",
-    "line": 83,
+    "line": 92,
     "extracted_file": "src\\代码清单27-3_ 配置加载与红线判定封装.py",
-    "source": "asset-pipeline-scripts/quality-gate/qg/rules.py"
+    "source": "code/w3d-asset-pipeline/quality-gate/qg/rules.py"
   },
   {
     "title": "代码清单27-4: AI 辅助检测的四只检测器",
     "lang": "python",
     "chapter_file": "chapter-027.md",
-    "line": 137,
+    "line": 146,
     "extracted_file": "src\\代码清单27-4_ AI 辅助检测的四只检测器.py",
-    "source": "asset-pipeline-scripts/quality-gate/qg/ai_assist.py"
+    "source": "code/w3d-asset-pipeline/quality-gate/qg/ai_assist.py"
   },
   {
     "title": "代码清单27-5: 边使用计数检测器与精修工序映射",
     "lang": "python",
     "chapter_file": "chapter-027.md",
-    "line": 173,
+    "line": 182,
     "extracted_file": "src\\代码清单27-5_ 边使用计数检测器与精修工序映射.py",
-    "source": "asset-pipeline-scripts/quality-gate/qg/ai_assist.py"
+    "source": "code/w3d-asset-pipeline/quality-gate/qg/ai_assist.py"
   },
   {
     "title": "代码清单27-6: 双引擎集成编排",
     "lang": "python",
     "chapter_file": "chapter-027.md",
-    "line": 239,
+    "line": 248,
     "extracted_file": "src\\代码清单27-6_ 双引擎集成编排.py",
-    "source": "asset-pipeline-scripts/quality-gate/qg/pipeline.py"
+    "source": "code/w3d-asset-pipeline/quality-gate/qg/pipeline.py"
   },
   {
-    "title": "代码清单28-1: 状态映射契约与换算入口",
-    "lang": "js",
-    "chapter_file": "chapter-028.md",
-    "line": 32,
-    "extracted_file": "src\\代码清单28-1_ 状态映射契约与换算入口.js",
-    "source": "web3d-engineering-book/lab/ch28/twin-panel/src/ingestion/schema.js"
-  },
-  {
-    "title": "代码清单28-2: 模拟工位状态流生成器核心段",
-    "lang": "js",
-    "chapter_file": "chapter-028.md",
-    "line": 77,
-    "extracted_file": "src\\代码清单28-2_ 模拟工位状态流生成器核心段.js",
-    "source": "web3d-engineering-book/lab/ch28/twin-panel/src/ingestion/mock-stream.js"
-  },
-  {
-    "title": "代码清单28-3: 告警分级高亮接入（shader-fx 原样挂载）",
-    "lang": "js",
-    "chapter_file": "chapter-028.md",
-    "line": 142,
-    "extracted_file": "src\\代码清单28-3_ 告警分级高亮接入（shader-fx 原样挂载）.js",
-    "source": "web3d-engineering-book/lab/ch28/twin-panel/src/grading/highlight.js"
-  },
-  {
-    "title": "代码清单28-4: 分级档位 uniform 三档配置表",
+    "title": "代码清单28-1: 孪生类型面与状态四态封闭集",
     "lang": "ts",
     "chapter_file": "chapter-028.md",
-    "line": 205,
-    "extracted_file": "src\\代码清单28-4_ 分级档位 uniform 三档配置表.ts",
-    "source": "web3d-engineering-book/lab/ch28/twin-panel/src/grading/tier-uniforms.ts"
+    "line": 41,
+    "extracted_file": "src\\代码清单28-1_ 孪生类型面与状态四态封闭集.ts",
+    "source": "code/w3d-digital-twin/backend/src/twin/types.ts"
   },
   {
-    "title": "代码清单28-5: 告警触发自动取景（触发层）",
-    "lang": "js",
+    "title": "代码清单28-2: tick 模拟器内核核心段",
+    "lang": "ts",
     "chapter_file": "chapter-028.md",
-    "line": 238,
-    "extracted_file": "src\\代码清单28-5_ 告警触发自动取景（触发层）.js",
-    "source": "web3d-engineering-book/lab/ch28/twin-panel/src/interaction/focus.js"
+    "line": 80,
+    "extracted_file": "src\\代码清单28-2_ tick 模拟器内核核心段.ts",
+    "source": "code/w3d-digital-twin/backend/src/twin/simulator.ts"
   },
   {
-    "title": "代码清单28-6: 全链装配（六接缝）",
-    "lang": "js",
+    "title": "代码清单28-3: 告警分级高亮引擎件（一套 GLSL 只动 uniform）",
+    "lang": "ts",
     "chapter_file": "chapter-028.md",
-    "line": 333,
-    "extracted_file": "src\\代码清单28-6_ 全链装配（六接缝）.js",
-    "source": "web3d-engineering-book/lab/ch28/twin-panel/src/main.js"
+    "line": 210,
+    "extracted_file": "src\\代码清单28-3_ 告警分级高亮引擎件（一套 GLSL 只动 uniform）.ts",
+    "source": "code/w3d-digital-twin/frontend/src/render/fx.ts"
+  },
+  {
+    "title": "代码清单28-4: 特效参数真源装载与语义校验",
+    "lang": "ts",
+    "chapter_file": "chapter-028.md",
+    "line": 331,
+    "extracted_file": "src\\代码清单28-4_ 特效参数真源装载与语义校验.ts",
+    "source": "code/w3d-digital-twin/backend/src/twin/config.ts"
+  },
+  {
+    "title": "代码清单28-5: 五步取景与阻尼推镜台",
+    "lang": "ts",
+    "chapter_file": "chapter-028.md",
+    "line": 407,
+    "extracted_file": "src\\代码清单28-5_ 五步取景与阻尼推镜台.ts",
+    "source": "code/w3d-digital-twin/frontend/src/render/cameraRig.ts"
+  },
+  {
+    "title": "代码清单28-6: 全链装配（bootOnce 装配线）",
+    "lang": "ts",
+    "chapter_file": "chapter-028.md",
+    "line": 563,
+    "extracted_file": "src\\代码清单28-6_ 全链装配（bootOnce 装配线）.ts",
+    "source": "code/w3d-digital-twin/frontend/src/main.ts"
+  },
+  {
+    "title": "代码清单28-7: 持续集成门禁判定步摘录",
+    "lang": "yaml",
+    "chapter_file": "chapter-028.md",
+    "line": 707,
+    "extracted_file": "src\\代码清单28-7_ 持续集成门禁判定步摘录.yml",
+    "source": "code/w3d-digital-twin/.github/workflows/ci.yml"
   },
   {
     "title": "代码清单29-1: 流水线四段编排主链",
     "lang": "python",
     "chapter_file": "chapter-029.md",
-    "line": 29,
+    "line": 38,
     "extracted_file": "src\\代码清单29-1_ 流水线四段编排主链.py",
-    "source": "asset-pipeline-scripts/build-pipeline/build_pipeline.py"
+    "source": "code/w3d-asset-pipeline/build-pipeline/build_pipeline.py"
   },
   {
     "title": "代码清单29-2: 被复用组件接线行",
     "lang": "python",
     "chapter_file": "chapter-029.md",
-    "line": 75,
+    "line": 84,
     "extracted_file": "src\\代码清单29-2_ 被复用组件接线行.py",
-    "source": "asset-pipeline-scripts/build-pipeline/build_pipeline.py"
+    "source": "code/w3d-asset-pipeline/build-pipeline/build_pipeline.py"
   },
   {
     "title": "代码清单29-3: 监控采集与阈值告警核心段（本章唯一新写组件）",
     "lang": "js",
     "chapter_file": "chapter-029.md",
-    "line": 139,
+    "line": 148,
     "extracted_file": "src\\代码清单29-3_ 监控采集与阈值告警核心段（本章唯一新写组件）.js",
     "source": "web3d-engineering-book/lab/ch29/deploy-lab/monitor/collect.mjs"
   },
@@ -867,16 +891,16 @@
     "title": "代码清单29-4: 版本回归校验核心段（修复后）",
     "lang": "python",
     "chapter_file": "chapter-029.md",
-    "line": 219,
+    "line": 228,
     "extracted_file": "src\\代码清单29-4_ 版本回归校验核心段（修复后）.py",
-    "source": "asset-pipeline-scripts/build-pipeline/build_pipeline.py"
+    "source": "code/w3d-asset-pipeline/build-pipeline/build_pipeline.py"
   },
   {
     "title": "代码清单29-5: 变更前后指纹分拣",
     "lang": "python",
     "chapter_file": "chapter-029.md",
-    "line": 252,
+    "line": 261,
     "extracted_file": "src\\代码清单29-5_ 变更前后指纹分拣.py",
-    "source": "asset-pipeline-scripts/build-pipeline/version_registry.py"
+    "source": "code/w3d-asset-pipeline/build-pipeline/version_registry.py"
   }
 ]

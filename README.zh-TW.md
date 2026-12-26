@@ -23,8 +23,11 @@
 
 | 倉庫名                   | 說明                                                                                     |
 | :----------------------- | :--------------------------------------------------------------------------------------- |
-| web3d-engineering-book   | 主示例倉：全書章級可跑工程（lab/chNN/）與四個實戰案例，各工程獨立可執行                     |
-| asset-pipeline-scripts   | 資產管線指令碼倉：質檢紅線檢查、glTF 壓縮流水線、批次處理等指令碼，獨立成庫，可直接接入團隊 CI   |
+| w3d-asset-pipeline       | 配套案例倉一：資產管線與質檢案例（check_alignment / compress-pipeline / asset-check / quality-gate / build-pipeline，第 8/9/11/27/29 章綁定），獨立凍結交付（https://github.com/zcqiand/w3d-asset-pipeline） |
+| w3d-cabin-configurator   | 配套案例倉二：智慧艙室設定器（第 25 章），Three.js + Fastify，獨立凍結交付（https://github.com/zcqiand/w3d-cabin-configurator） |
+| w3d-terrain-generator    | 配套案例倉三：生態地形生成器（第 26 章），獨立凍結交付（https://github.com/zcqiand/w3d-terrain-generator） |
+| w3d-digital-twin         | 配套案例倉四：輕量數位孿生台（第 28 章），獨立凍結交付（https://github.com/zcqiand/w3d-digital-twin） |
+| web3d-engineering-book   | 隨書工程倉：全書各章 lab 教學工程（lab/chNN/），各工程獨立可執行（https://github.com/zcqiand/web3d-engineering-book） |
 
 > 勘誤與反饋：https://github.com/zcqiand/web3d-engineering-book/issues
 
@@ -48,9 +51,9 @@ cd web3d-engineering-book
 npm install
 npm run dev
 
-# 资产管线脚本仓（可选，独立安装）
-git clone https://github.com/zcqiand/asset-pipeline-scripts.git
-cd asset-pipeline-scripts
+# 配套案例仓（按需克隆，各仓同理；w3d-asset-pipeline：https://github.com/zcqiand/w3d-asset-pipeline）
+git clone https://github.com/zcqiand/w3d-terrain-generator.git
+cd w3d-terrain-generator
 # 按仓内 README 安装（npm 与 pip 两侧依赖相互独立）
 ```
 
@@ -58,6 +61,6 @@ cd asset-pipeline-scripts
 
 ```
 src/
-├── 代码清单1-* … 代码清单29-*   # 第 1-29 章，共 110 个清单文件（命名「代码清单N-M_ 描述.扩展名」）
+├── 代码清单1-* … 代码清单29-*   # 第 1-29 章，共 113 个清单文件（命名「代码清单N-M_ 描述.扩展名」）
 └── extracted_code_manifest.json   # 全部清单索引（title/lang/chapter_file/line/extracted_file/source）
 ```

@@ -23,8 +23,11 @@ Zielgruppe: Ingenieure mit Frontend- oder Programmierkenntnissen, die in die 3D-
 
 | Repository | Beschreibung |
 | :--- | :--- |
-| web3d-engineering-book   | Hauptbeispiel-Repository: lauffähige Kapitelprojekte (lab/chNN/) und vier Praxisbeispiele; jedes Projekt ist eigenständig lauffähig |
-| asset-pipeline-scripts   | Repository der Asset-Pipeline-Skripte: Prüfungen der Qualitäts-Redlines, glTF-Kompressionspipelines, Batch-Verarbeitung und weitere Skripte; eigenständige Bibliothek, direkt in die Team-CI einbindbar |
+| w3d-asset-pipeline       | Fall-Repository 1: Asset-Pipeline und Qualitätsprüfung (check_alignment / compress-pipeline / asset-check / quality-gate / build-pipeline, gebunden an die Kapitel 8/9/11/27/29), als eigenständige eingefrorene Version ausgeliefert (https://github.com/zcqiand/w3d-asset-pipeline) |
+| w3d-cabin-configurator   | Fall-Repository 2: intelligenter Kabinen-Konfigurator (Kapitel 25), Three.js + Fastify, als eigenständige eingefrorene Version ausgeliefert (https://github.com/zcqiand/w3d-cabin-configurator) |
+| w3d-terrain-generator    | Fall-Repository 3: ökologischer Terrain-Generator (Kapitel 26), als eigenständige eingefrorene Version ausgeliefert (https://github.com/zcqiand/w3d-terrain-generator) |
+| w3d-digital-twin         | Fall-Repository 4: schlanke Digital-Twin-Konsole (Kapitel 28), als eigenständige eingefrorene Version ausgeliefert (https://github.com/zcqiand/w3d-digital-twin) |
+| web3d-engineering-book   | Buchprojekt-Repository: kapitelweite Lab-Lehrprojekte (lab/chNN/), jedes Projekt ist eigenständig lauffähig (https://github.com/zcqiand/web3d-engineering-book) |
 
 > Errata und Feedback: https://github.com/zcqiand/web3d-engineering-book/issues
 
@@ -48,9 +51,9 @@ cd web3d-engineering-book
 npm install
 npm run dev
 
-# Repository der Asset-Pipeline-Skripte (optional, separat installiert)
-git clone https://github.com/zcqiand/asset-pipeline-scripts.git
-cd asset-pipeline-scripts
+# Fall-Repositories (bei Bedarf klonen, gilt für jedes Repository; w3d-asset-pipeline: https://github.com/zcqiand/w3d-asset-pipeline)
+git clone https://github.com/zcqiand/w3d-terrain-generator.git
+cd w3d-terrain-generator
 # Installation gemäß README im Repository (npm- und pip-Abhängigkeiten sind voneinander unabhängig)
 ```
 
@@ -58,6 +61,6 @@ cd asset-pipeline-scripts
 
 ```
 src/
-├── 代码清单1-* … 代码清单29-*   # Kapitel 1–29, insgesamt 110 Listing-Dateien (Benennung 「代码清单N-M_ 描述.扩展名」)
+├── 代码清单1-* … 代码清单29-*   # Kapitel 1–29, insgesamt 113 Listing-Dateien (Benennung 「代码清单N-M_ 描述.扩展名」)
 └── extracted_code_manifest.json   # Index aller Listings (title/lang/chapter_file/line/extracted_file/source)
 ```

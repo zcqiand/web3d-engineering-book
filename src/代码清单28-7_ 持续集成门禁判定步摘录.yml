@@ -1,0 +1,30 @@
+name: CI
+
+# …（余略：仓定位与部署链头注
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Tests (backend vitest+tsc / frontend vitest+tsc+vite)
+    runs-on: ubuntu-latest
+    steps:
+      # …（余略：Checkout 与 Node 24 环境步
+      - name: Install dependencies (root workspaces，npm ci，npm 走 npmmirror)
+        run: npm ci --registry=https://registry.npmmirror.com --no-audit --no-fund
+
+      - name: Run backend vitest
+        run: npm test -w backend
+
+      - name: Backend typecheck (tsc --noEmit，类型错误即红)
+        run: npm run typecheck -w backend
+
+      - name: Run frontend vitest
+        run: npm test -w frontend
+
+      - name: Build (tsc + vite，类型错误即红)
+        run: npm run build -w frontend
